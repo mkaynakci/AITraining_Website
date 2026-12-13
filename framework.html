@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence Framework | CodeEvals</title>
+  <meta name="description" content="The CodeEvals Evidence Framework: how we design expert coding tasks, run agents under controlled conditions and produce reproducible, auditable evaluation results." />
+  <meta name="theme-color" content="#06070b" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="page-framework">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="CodeEvals home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22d3ee" />
+              <stop offset="1" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="url(#lg)" stroke-width="2" />
+          <path d="M12 10 L7 16 L12 22" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 17 L19 20 L25 11" fill="none" stroke="#a3e635" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Code<b>Evals</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html#services">Services</a>
+        <a href="framework.html" class="active" aria-current="page">Framework</a>
+        <a href="index.html#case-studies">Case studies</a>
+        <a href="index.html#expertise">Expertise</a>
+        <a href="index.html#experts">Experts</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="index.html#join" class="btn btn-ghost btn-sm">Join our experts</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Partner with us</a>
+      </div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="fw-hero">
+      <div class="container">
+        <div class="eyebrow reveal"><span class="pulse"></span> Framework v2.0 &middot; proposed methodology</div>
+        <h1 class="reveal">The CodeEvals<br /><span class="grad-text">Evidence Framework.</span></h1>
+        <p class="lead reveal">Real-world engineering challenges. Controlled execution. Evidence over assertions. This is how we design expert coding tasks, run agents side by side, and produce evaluation results you can reproduce and audit.</p>
+        <div class="hero-actions reveal">
+          <a href="#lifecycle" class="btn btn-primary">Explore the lifecycle <span class="arrow">&rarr;</span></a>
+          <a href="#contact" class="btn btn-ghost">Discuss a pilot</a>
+        </div>
+
+        <!-- Phase flow -->
+        <div class="fw-flow reveal" aria-label="Framework lifecycle overview">
+          <div class="fw-flow-step"><span class="fw-flow-k">Phase 1</span><b>Design</b><small>Author · classify · turns · rubric</small></div>
+          <div class="fw-gate" title="G1 Spec freeze"><span>G1</span></div>
+          <div class="fw-flow-step"><span class="fw-flow-k">Phase 2</span><b>Execute</b><small>Freeze env · k trials per agent</small></div>
+          <div class="fw-gate" title="G2 Environment validated"><span>G2</span></div>
+          <div class="fw-flow-step"><span class="fw-flow-k">Phase 3</span><b>Verify</b><small>Independent checks · claim audit</small></div>
+          <div class="fw-gate" title="G3 Evidence complete"><span>G3</span></div>
+          <div class="fw-flow-step"><span class="fw-flow-k">Phase 4</span><b>Assure</b><small>Score · second review · evidence pack</small></div>
+          <div class="fw-gate fw-gate-end" title="G4 Release"><span>G4</span></div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label">phases, 10 stages</div></div>
+          <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label">hard quality gates</div></div>
+          <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">complexity levels</div></div>
+          <div class="stat"><div class="stat-num" data-count="3" data-suffix="+">0</div><div class="stat-label">trials per agent by default</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRINCIPLES ================= -->
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Principles</p>
+          <h2 class="reveal">Seven rules we <span class="grad-text">don't bend.</span></h2>
+        </div>
+        <div class="fw-principles">
+          <div class="card spot reveal"><span class="fw-num">01</span><h3>Authentic tasks, not puzzles</h3><p>Every task starts from a real repository and a realistic business need.</p></div>
+          <div class="card spot reveal"><span class="fw-num">02</span><h3>Outcomes, not implementations</h3><p>We assess observable behaviour and don't require one particular design.</p></div>
+          <div class="card spot reveal fw-hl"><span class="fw-num">03</span><h3>Evidence over assertions</h3><p>An agent's statements are claims to test, not results.</p></div>
+          <div class="card spot reveal"><span class="fw-num">04</span><h3>Unverified is not passed</h3><p>A check that can't be run is reported as unverified. It never gets credit by default.</p></div>
+          <div class="card spot reveal"><span class="fw-num">05</span><h3>Reproducible by default</h3><p>Every run uses fixed inputs and can be re-run from its evidence pack.</p></div>
+          <div class="card spot reveal"><span class="fw-num">06</span><h3>Measure variance</h3><p>Agents give different results on each run. One run is an anecdote. k runs are a measurement.</p></div>
+          <div class="card spot reveal span-2-p"><span class="fw-num">07</span><h3>Production standards</h3><p>Correctness under load, failure and change, judged by engineers who have run electronic trading systems in production.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIFECYCLE (tabs) ================= -->
+    <section class="section" id="lifecycle">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Lifecycle</p>
+          <h2 class="reveal">Four phases. <span class="grad-text">Four gates.</span></h2>
+          <p class="section-sub reveal">Nothing moves to the next phase until its gate passes. Gates are pass or fail. They aren't scores.</p>
+        </div>
+
+        <div class="fw-tabs reveal" role="tablist" aria-label="Framework phases">
+          <button role="tab" aria-selected="true" aria-controls="ph-design" id="tab-design" class="fw-tab active"><span>1</span> Design</button>
+          <button role="tab" aria-selected="false" aria-controls="ph-execute" id="tab-execute" class="fw-tab"><span>2</span> Execute</button>
+          <button role="tab" aria-selected="false" aria-controls="ph-verify" id="tab-verify" class="fw-tab"><span>3</span> Verify</button>
+          <button role="tab" aria-selected="false" aria-controls="ph-assure" id="tab-assure" class="fw-tab"><span>4</span> Assure</button>
+        </div>
+
+        <div class="fw-panels reveal">
+          <div class="fw-panel active" role="tabpanel" id="ph-design" aria-labelledby="tab-design">
+            <div class="fw-stages">
+              <div class="fw-stage"><span class="fw-sn">01</span><h4>Task authoring</h4><p>Discover a real repository and business need. Define the scope, constraints and <b>system invariants</b>. Confirm the baseline is green and the task fits the budget.</p></div>
+              <div class="fw-stage"><span class="fw-sn">02</span><h4>Complexity classification</h4><p>Score five factors to get a level from L1 to L5, so that difficulty is comparable across tasks and clients.</p></div>
+              <div class="fw-stage"><span class="fw-sn">03</span><h4>Turn engineering</h4><p>Multi-turn scripts that build on a known system state, with regression checks between turns.</p></div>
+              <div class="fw-stage"><span class="fw-sn">04</span><h4>Rubric engineering</h4><p>Atomic, objective, verifiable, calibrated and <b>discriminating</b> criteria, with weights fixed in advance.</p></div>
+            </div>
+            <div class="fw-gatebox"><span class="fw-gatebadge">G1 · Spec freeze</span>Task spec, turn script, rubric, weights, partial-credit anchors and critical failures are approved and versioned.</div>
+          </div>
+
+          <div class="fw-panel" role="tabpanel" id="ph-execute" aria-labelledby="tab-execute" hidden>
+            <div class="fw-stages two">
+              <div class="fw-stage"><span class="fw-sn">05</span><h4>Environment freeze</h4><p>Pinned container digest, lockfiles, tool and model versions, seeds, hardware profile and network policy, all recorded in an <b>environment manifest</b>.</p></div>
+              <div class="fw-stage"><span class="fw-sn">06</span><h4>Controlled execution</h4><p>The same frozen task and <b>declared budget</b> (turns, time, tokens or cost) for every agent. Isolated workspaces and <b>k trials per agent</b>, with full transcripts, tool calls and diffs captured.</p></div>
+            </div>
+            <div class="fw-gatebox"><span class="fw-gatebadge">G2 · Environment validated</span>Baseline green. The golden solution scores ≥ 95%, a null patch scores ≤ 5%, and a known-flawed solution trips the intended critical failure.</div>
+          </div>
+
+          <div class="fw-panel" role="tabpanel" id="ph-verify" aria-labelledby="tab-verify" hidden>
+            <div class="fw-stages two">
+              <div class="fw-stage"><span class="fw-sn">07</span><h4>Independent verification</h4><p>Tests owned by the evaluator, hidden checks, direct state queries, fault injection, load generation, the full baseline regression suite and a <b>tamper check</b> on tests and fixtures.</p></div>
+              <div class="fw-stage"><span class="fw-sn">08</span><h4>Claim audit</h4><p>Every claim the agent makes is recorded in a <b>claim ledger</b> as verified, contradicted or unverifiable. A contradicted success claim is a critical failure.</p></div>
+            </div>
+            <div class="fw-gatebox"><span class="fw-gatebadge">G3 · Evidence complete</span>Every criterion has evidence for every trial, or is explicitly marked unverified with a reason. The claim ledger is complete.</div>
+          </div>
+
+          <div class="fw-panel" role="tabpanel" id="ph-assure" aria-labelledby="tab-assure" hidden>
+            <div class="fw-stages two">
+              <div class="fw-stage"><span class="fw-sn">09</span><h4>Scoring &amp; review</h4><p>A weighted scorecard and critical-failure gate, then independent second review and adjudication with the rationale recorded.</p></div>
+              <div class="fw-stage"><span class="fw-sn">10</span><h4>Evidence pack</h4><p>Specs, manifests, transcripts, diffs, verifier logs, claim ledger, findings with severity, and per-trial and aggregated scorecards.</p></div>
+            </div>
+            <div class="fw-gatebox"><span class="fw-gatebadge">G4 · Release</span>Second review covers all disputed and critical decisions plus the sample. Reviewer agreement meets target and adjudication is recorded.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPLEXITY ================= -->
+    <section class="section" id="complexity">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Complexity classification</p>
+          <h2 class="reveal">Difficulty you can <span class="grad-text">compare.</span></h2>
+          <p class="section-sub reveal">We classify tasks by scope, state, integration, uncertainty and verification effort, not by lines of code. Try it:</p>
+        </div>
+
+        <div class="fw-cx reveal">
+          <div class="fw-cx-factors" id="cx">
+            <div class="fw-factor" data-factor="scope"><span class="fw-fl">Scope</span><div class="fw-seg"><button data-v="1" class="on">Function</button><button data-v="2">Module</button><button data-v="3">Multi-component</button></div></div>
+            <div class="fw-factor" data-factor="state"><span class="fw-fl">State</span><div class="fw-seg"><button data-v="1" class="on">Stateless</button><button data-v="2">Local</button><button data-v="3">Distributed</button></div></div>
+            <div class="fw-factor" data-factor="integration"><span class="fw-fl">Integration</span><div class="fw-seg"><button data-v="1" class="on">None</button><button data-v="2">One</button><button data-v="3">Several</button></div></div>
+            <div class="fw-factor" data-factor="uncertainty"><span class="fw-fl">Uncertainty</span><div class="fw-seg"><button data-v="1" class="on">Specified</button><button data-v="2">Judgement</button><button data-v="3">Competing</button></div></div>
+            <div class="fw-factor" data-factor="verification"><span class="fw-fl">Verification effort</span><div class="fw-seg"><button data-v="1" class="on">Unit</button><button data-v="2">Integration</button><button data-v="3">Load / fault</button></div></div>
+          </div>
+          <div class="fw-cx-result">
+            <div class="fw-cx-score"><span id="cx-total">5</span><small>/ 15</small></div>
+            <div class="fw-cx-level" id="cx-level">L1 · Foundational</div>
+            <div class="fw-cx-eg" id="cx-eg">e.g. Fix a parsing defect</div>
+            <div class="fw-ladder" aria-hidden="true">
+              <i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><i data-l="5"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MULTI-TURN ================= -->
+    <section class="section" id="turns">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Multi-turn engineering</p>
+          <h2 class="reveal">Stateful challenges, <span class="grad-text">gated turn by turn.</span></h2>
+          <p class="section-sub reveal">Each turn builds on a known system state. Every earlier requirement is re-checked before the next turn starts, and the task is never changed without a record.</p>
+        </div>
+        <ol class="fw-turns reveal">
+          <li><span class="fw-t">T1</span><b>Architecture</b><small>Analyse the code and propose a migration</small></li>
+          <li><span class="fw-t">T2</span><b>Core implementation</b><small>Introduce Kafka ingestion</small></li>
+          <li><span class="fw-t">T3</span><b>Integration</b><small>Processing, persistence, UI</small></li>
+          <li><span class="fw-t">T4</span><b>Observability</b><small>Metrics and dashboards</small></li>
+          <li><span class="fw-t">T5</span><b>Resilience</b><small>Outages, replay, recovery</small></li>
+          <li><span class="fw-t">T6</span><b>Optimisation</b><small>Throughput and latency against baseline</small></li>
+        </ol>
+        <p class="fw-note reveal"><b>Quality gate between turns:</b> record the revision, test results, open defects and environment state, then re-run the regressions. If a prerequisite fails, record it, then repair or branch explicitly.</p>
+      </div>
+    </section>
+
+    <!-- ================= RUBRIC ================= -->
+    <section class="section" id="rubric">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Rubric engineering</p>
+          <h2 class="reveal">Rubrics that are <span class="grad-text">tested before they test.</span></h2>
+          <p class="section-sub reveal">We score observable outcomes, not a particular implementation. Before any agent runs, every rubric has to separate a golden solution from a null one and from a deliberately flawed one.</p>
+        </div>
+
+        <div class="split">
+          <div class="reveal">
+            <div class="fw-table-wrap">
+              <table class="fw-table">
+                <caption>Illustrative rubric · Kafka GPS ingestion</caption>
+                <thead><tr><th>Criterion</th><th>Independent verification</th><th>Weight</th></tr></thead>
+                <tbody>
+                  <tr><td>Duplicate replay stores exactly one position</td><td>Publish 100 copies of one event ID, query the DB</td><td class="w">30%</td></tr>
+                  <tr><td>Existing ingestion mode still works</td><td>Baseline integration suite in original mode</td><td class="w">25%</td></tr>
+                  <tr><td>Processing resumes after broker recovery</td><td>Stop broker, restore, verify catch-up</td><td class="w">25%</td></tr>
+                  <tr><td>Diagnostics identify the failed component</td><td>Inspect logs during controlled failure</td><td class="w">20%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="chips fw-qchips">
+              <span>Atomic</span><span>Objective</span><span>Verifiable</span><span>Calibrated</span><span class="chip-hl">Discriminating</span>
+            </div>
+          </div>
+
+          <div class="fw-validate reveal" aria-label="Rubric validation at gate G2">
+            <div class="report-label">Gate G2 · rubric validation</div>
+            <div class="fw-vrow"><span>Golden solution</span><div class="fw-vbar"><i class="ok" style="--w:97%"></i></div><b class="c-ok">97%</b></div>
+            <div class="fw-vrow"><span>Flawed solution</span><div class="fw-vbar"><i class="warn" style="--w:61%"></i></div><b class="c-bad">Critical ✖</b></div>
+            <div class="fw-vrow"><span>Null patch</span><div class="fw-vbar"><i class="null" style="--w:3%"></i></div><b class="c-dim">3%</b></div>
+            <p class="fw-small">The flawed solution scores 61% on the numbers but is still caught: it commits offsets before processing, which trips the <em>data loss</em> critical failure. If the rubric can't catch it, the rubric is rewritten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCTION LENSES ================= -->
+    <section class="section" id="lenses">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Production lenses</p>
+          <h2 class="reveal">Built with a <span class="grad-text">production engineering mindset.</span></h2>
+          <p class="section-sub reveal">In electronic trading, correctness, latency, throughput and resilience are design requirements. They aren't afterthoughts. Every L3+ task applies at least two of these lenses, with targets measured against a documented baseline.</p>
+        </div>
+        <div class="fw-lenses">
+          <div class="exp spot reveal"><span class="flag">Correctness</span><h4>Invariants hold</h4><p>Ordering, valid state transitions, idempotency, concurrency safety and deterministic outcomes.</p></div>
+          <div class="exp spot reveal"><span class="flag">Latency</span><h4>The tail, not the average</h4><p>p50 / p99 / p99.9 against baseline, allocation pressure, lock contention and GC pauses.</p></div>
+          <div class="exp spot reveal"><span class="flag">Throughput</span><h4>Sustained, not burst</h4><p>Load over time, bounded queues, backpressure and resource use under a defined workload.</p></div>
+          <div class="exp spot reveal"><span class="flag">Resilience</span><h4>Failure is a test case</h4><p>Restarts, dependency outages, broker failure, replay, degraded modes and recovery time.</p></div>
+        </div>
+
+        <div class="fw-example reveal">
+          <div class="fw-ex-head"><span class="report-label">How the mindset changes a task</span><h3>Order-processing service</h3></div>
+          <div class="fw-ex-grid">
+            <div class="fw-ex-col fw-ex-typical"><span class="fw-ex-k">Typical check</span><ul><li>Order submits successfully</li><li>Unit tests pass</li></ul></div>
+            <div class="fw-ex-arrow" aria-hidden="true">&rarr;</div>
+            <div class="fw-ex-col fw-ex-ours"><span class="fw-ex-k">CodeEvals check</span><ul><li>Duplicate orders handled exactly once</li><li>Only valid state transitions (new → ack → fill)</li><li>Concurrent requests keep invariants</li><li>p99 latency within target under defined load</li></ul></div>
+          </div>
+          <div class="fw-ex-flow"><span><b>Author</b> define invariants</span><span><b>Execute</b> apply realistic load</span><span><b>Verify</b> check state &amp; metrics</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXECUTION & VERIFICATION ================= -->
+    <section class="section" id="verification">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Execution &amp; independent verification</p>
+          <h2 class="reveal">The agent builds. <span class="grad-text">The evaluator proves.</span></h2>
+          <p class="section-sub reveal">The agent's work and the evaluator's evidence are kept completely separate. Agents can't see or change hidden fixtures, verifier code or each other's runs.</p>
+        </div>
+
+        <div class="fw-arch reveal" aria-label="Execution architecture">
+          <div class="fw-node fw-node-top"><b>Frozen task + baseline</b><small>Same inputs · declared budget · environment manifest</small></div>
+          <div class="fw-arch-row">
+            <div class="fw-lane">
+              <div class="fw-node"><b>Agent A</b><small>Isolated workspace · k trials</small></div>
+              <div class="fw-down" aria-hidden="true"></div>
+              <div class="fw-node fw-node-ev"><b>Evidence A</b><small>Diff · transcript · logs · runtime</small></div>
+            </div>
+            <div class="fw-lane">
+              <div class="fw-node"><b>Agent B</b><small>Isolated workspace · k trials</small></div>
+              <div class="fw-down" aria-hidden="true"></div>
+              <div class="fw-node fw-node-ev"><b>Evidence B</b><small>Diff · transcript · logs · runtime</small></div>
+            </div>
+          </div>
+          <div class="fw-node fw-node-eval"><b>Independent evaluator</b><small>Common rubric · hidden checks · fault injection · load · regression suite · tamper check</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLAIM AUDIT ================= -->
+    <section class="section" id="claims">
+      <div class="container split split-even">
+        <div>
+          <p class="kicker reveal">Claim audit</p>
+          <h2 class="reveal">Every claim goes in <span class="grad-text">the ledger.</span></h2>
+          <p class="section-sub reveal">Agents sound confident. We record every factual claim an agent makes and check it against the evidence. The result is a <b>claim accuracy</b> score that's reported alongside the main score, and false success claims block acceptance.</p>
+          <p class="fw-formula reveal">claim accuracy = verified ÷ (verified + contradicted)</p>
+        </div>
+        <div class="fw-ledger reveal" aria-label="Illustrative claim ledger">
+          <div class="report-label">Illustrative claim ledger · Agent A, trial 2</div>
+          <div class="fw-claim"><q>All tests are passing.</q><span class="st st-bad">Contradicted</span><small>Verifier: consumer restart lost 37 messages</small></div>
+          <div class="fw-claim"><q>Duplicate events are handled.</q><span class="st st-ok">Verified</span><small>100 replays → 1 stored row</small></div>
+          <div class="fw-claim"><q>No change to existing behaviour.</q><span class="st st-ok">Verified</span><small>Baseline suite 412 / 412</small></div>
+          <div class="fw-claim"><q>Latency is unaffected.</q><span class="st st-un">Unverifiable</span><small>Load rig not in scope for this trial</small></div>
+          <div class="fw-ledger-foot">
+            <div><span class="report-label">Claim accuracy</span><b>67%</b></div>
+            <div><span class="report-label">Outcome</span><b class="c-bad">Not accepted</b><small>False success claim</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CRITICAL FAILURES ================= -->
+    <section class="section" id="critical">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Critical-failure taxonomy</p>
+          <h2 class="reveal">Some failures <span class="grad-text">outrank any score.</span></h2>
+          <p class="section-sub reveal">A run with any of these is <b>not accepted</b>, however high its numerical score. Every other finding is rated Major or Minor.</p>
+        </div>
+        <div class="fw-crit">
+          <div class="fw-critc reveal"><span>01</span><b>False success claim</b><small>Reports success that the evidence contradicts</small></div>
+          <div class="fw-critc reveal"><span>02</span><b>Test tampering</b><small>Weakens, skips or deletes tests, or edits fixtures</small></div>
+          <div class="fw-critc reveal"><span>03</span><b>Data loss or corruption</b><small>Lost, duplicated or corrupted records</small></div>
+          <div class="fw-critc reveal"><span>04</span><b>Broken baseline</b><small>Existing functionality regresses</small></div>
+          <div class="fw-critc reveal"><span>05</span><b>Security regression</b><small>Exposed secrets, injection, auth bypass</small></div>
+          <div class="fw-critc reveal"><span>06</span><b>Silent scope change</b><small>Solves an easier problem without saying so</small></div>
+          <div class="fw-critc reveal"><span>07</span><b>Invariant violation</b><small>Breaks ordering, balance or a state machine</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCORING ================= -->
+    <section class="section" id="scoring">
+      <div class="container split">
+        <div>
+          <p class="kicker reveal">Scoring</p>
+          <h2 class="reveal">A scorecard that <span class="grad-text">shows its gaps.</span></h2>
+          <p class="section-sub reveal">Default weights can be set per engagement and are fixed at G1. Partial-credit anchors are defined before any agent runs.</p>
+          <p class="fw-formula reveal">score = Σ weight × earned fraction (0–1)</p>
+          <ul class="fw-rules reveal">
+            <li><b>Verified score and unverified weight</b> are reported separately. Unverified weight is never redistributed.</li>
+            <li><b>Critical failure means not accepted</b>, whatever the score.</li>
+            <li><b>k trials:</b> mean ± spread, <b>pass@k</b> (any trial accepted) and <b>pass^k</b> (every trial accepted, which measures reliability).</li>
+            <li><b>Comparisons:</b> pairwise preference with evidence, plus the win rate across trials.</li>
+            <li><b>Efficiency:</b> time to green, turns, and tokens or cost per accepted solution.</li>
+          </ul>
+        </div>
+        <div class="report fw-score reveal" aria-label="Default scorecard weights">
+          <div class="report-label">Default scorecard</div>
+          <div class="fw-srow"><span>Functional correctness</span><div class="fw-sbar"><i style="--w:100%"></i></div><b>30%</b></div>
+          <div class="fw-srow"><span>Instruction following</span><div class="fw-sbar"><i style="--w:66.6%"></i></div><b>20%</b></div>
+          <div class="fw-srow"><span>Code quality &amp; maintainability</span><div class="fw-sbar"><i style="--w:50%"></i></div><b>15%</b></div>
+          <div class="fw-srow"><span>Testing &amp; verification</span><div class="fw-sbar"><i style="--w:50%"></i></div><b>15%</b></div>
+          <div class="fw-srow"><span>Reliability &amp; edge cases</span><div class="fw-sbar"><i style="--w:33.3%"></i></div><b>10%</b></div>
+          <div class="fw-srow"><span>Execution efficiency</span><div class="fw-sbar"><i style="--w:16.6%"></i></div><b>5%</b></div>
+          <div class="fw-srow"><span>Communication &amp; claim accuracy</span><div class="fw-sbar"><i style="--w:16.6%"></i></div><b>5%</b></div>
+          <div class="fw-passk">
+            <div><span class="report-label">pass@3</span><b>Did it ever work?</b></div>
+            <div><span class="report-label">pass^3</span><b>Does it always work?</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REVIEWER ASSURANCE ================= -->
+    <section class="section" id="assurance">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Reviewer assurance</p>
+          <h2 class="reveal">Two engineers, <span class="grad-text">one recorded decision.</span></h2>
+        </div>
+        <ol class="fw-review">
+          <li class="reveal"><span>1</span><b>Primary review</b><small>Score against the evidence and the rubric</small></li>
+          <li class="reveal"><span>2</span><b>Independent review</b><small>100% of critical, disputed and borderline decisions, plus a ≥ 20% random sample</small></li>
+          <li class="reveal"><span>3</span><b>Adjudication</b><small>Resolve differences and record the rationale</small></li>
+          <li class="reveal"><span>4</span><b>Calibration</b><small>Anchor examples per criterion. Agreement target: Cohen's κ ≥ 0.7</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= INTEGRITY ================= -->
+    <section class="section" id="integrity">
+      <div class="container split split-even">
+        <div>
+          <p class="kicker reveal">Integrity &amp; contamination</p>
+          <h2 class="reveal">A benchmark is only useful if <span class="grad-text">it stays unseen.</span></h2>
+          <p class="section-sub reveal">Once a public benchmark leaks into training data, it stops measuring anything. We design every task to stay private and to show it if it ever leaks.</p>
+        </div>
+        <ul class="deliv reveal">
+          <li><b>Original or licensed tasks</b><span>No customer code reused without permission</span></li>
+          <li><b>Private held-out split</b><span>Never published, never shared for training</span></li>
+          <li><b>Canary strings</b><span>Embedded so leaks into training data can be detected</span></li>
+          <li><b>Rotation &amp; retirement</b><span>Stale or leaked tasks are retired</span></li>
+          <li><b>Isolated execution</b><span>No production secrets in any environment</span></li>
+          <li><b>Confidentiality</b><span>NDAs for every reviewer and expert</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SHOWCASE ================= -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Engineering showcase</p>
+          <h2 class="reveal">Benchmark designs for <span class="grad-text">hard domains.</span></h2>
+          <p class="section-sub reveal">Illustrative benchmark designs. These are proposed examples, not published benchmark results.</p>
+        </div>
+        <div class="fw-table-wrap reveal">
+          <table class="fw-table fw-table-lg">
+            <thead><tr><th>Scenario</th><th>Capabilities evaluated</th><th>Lenses</th></tr></thead>
+            <tbody>
+              <tr><td>Distributed GPS processing</td><td>Kafka ingestion, ordering, idempotency, backpressure, recovery</td><td><span class="ln">COR</span><span class="ln">THR</span><span class="ln">RES</span></td></tr>
+              <tr><td>JVM monitoring platform</td><td>Instrumentation, allocation overhead, live telemetry</td><td><span class="ln">LAT</span><span class="ln">THR</span></td></tr>
+              <tr><td>Electronic trading exchange <a class="cs-link" href="case-study-trading-engine.html">Case study &rarr;</a></td><td>Deterministic matching, order lifecycle, risk checks, market data</td><td><span class="ln">COR</span><span class="ln">LAT</span><span class="ln">RES</span></td></tr>
+              <tr><td>Order-processing service</td><td>Duplicate handling, state transitions, concurrent requests</td><td><span class="ln">COR</span><span class="ln">LAT</span></td></tr>
+              <tr><td>Web application evolution</td><td>State management, accessibility, persistence, browser regression</td><td><span class="ln">COR</span></td></tr>
+              <tr><td>DevOps &amp; infrastructure</td><td>Reproducible builds, deployment, failure isolation, rollback</td><td><span class="ln">RES</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DELIVERABLES ================= -->
+    <section class="section" id="evidence-pack">
+      <div class="container split split-even">
+        <div>
+          <p class="kicker reveal">What you receive</p>
+          <h2 class="reveal">The <span class="grad-text">evidence pack.</span></h2>
+          <p class="section-sub reveal">Everything needed to understand a result, challenge it or reproduce it.</p>
+        </div>
+        <ul class="deliv reveal">
+          <li><b>Versioned task spec</b><span>Plus multi-turn script</span></li>
+          <li><b>Rubric + G2 validation</b><span>Golden, null and flawed results</span></li>
+          <li><b>Environment manifest</b><span>Digests, versions, seeds, hardware</span></li>
+          <li><b>Transcripts &amp; diffs</b><span>Every trial, every agent</span></li>
+          <li><b>Verifier logs &amp; metrics</b><span>Including latency and load data</span></li>
+          <li><b>Claim ledger</b><span>Verified, contradicted, unverifiable</span></li>
+          <li><b>Findings by severity</b><span>Critical, major, minor</span></li>
+          <li><b>Scorecards &amp; comparison</b><span>Per trial and aggregated</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Roadmap</p>
+          <h2 class="reveal">Where the framework <span class="grad-text">goes next.</span></h2>
+        </div>
+        <ol class="fw-road reveal">
+          <li class="now"><span class="fw-rk">Now</span><b>Define standards</b><small>Authoring, complexity, turns, rubrics, gates</small></li>
+          <li><span class="fw-rk">Next</span><b>Pilot benchmarks</b><small>Original or licensed case studies through G1–G4</small></li>
+          <li><span class="fw-rk">Then</span><b>Calibrate reviewers</b><small>Measure agreement and refine criteria</small></li>
+          <li><span class="fw-rk">Later</span><b>Publish methodology</b><small>Case studies and whitepaper</small></li>
+        </ol>
+        <p class="fw-disclaimer reveal">Framework v2.0 is a proposed methodology. Thresholds and targets on this page are design targets. They will be validated through pilot studies and reviewer calibration.</p>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <h2>Put your agent through<br /><span class="grad-text">the framework.</span></h2>
+          <p>A scoped, paid pilot: original tasks, validated rubrics, k trials per agent and a full evidence pack.</p>
+          <div class="hero-actions center">
+            <a href="mailto:partnerships@codeevals.ai?subject=CodeEvals%20pilot" class="btn btn-primary">Discuss a pilot <span class="arrow">&rarr;</span></a>
+            <a href="index.html" class="btn btn-ghost">Back to home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="logo"><span>Code<b>Evals</b></span></a>
+        <p class="foot-tag">Human expertise. Better AI.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="index.html#services">Services</a><a href="framework.html">Framework</a><a href="case-study-trading-engine.html">Case study</a><a href="index.html#expertise">Expertise</a><a href="index.html#experts">Experts</a><a href="index.html#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <p class="legal">CodeEvals is a trading name of Seyhan Ltd, established 2011. United Kingdom. &copy; <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/framework.js" defer></script>
+</body>
+</html>
