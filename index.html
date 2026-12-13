@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlignForge AI | Enterprise Model Post-Training</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">AlignForge<span>AI</span></div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#estimator">Cost Estimator</a>
+      <a href="#contact" class="btn-outline">Book Audit</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">SFT • DPO • RLHF • Verifiable Rewards</div>
+      <h1>Turn Base Foundation Models into Domain Specialists</h1>
+      <p>
+        We build deterministic post-training pipelines, synthetic preference datasets,
+        and rubric-based evaluation harnesses for high-compliance enterprise teams.
+      </p>
+      <div class="hero-actions">
+        <a href="#estimator" class="btn-primary">Estimate Training Run</a>
+        <a href="#services" class="btn-secondary">Explore Pipelines</a>
+      </div>
+    </section>
+
+    <section id="services" class="grid-section">
+      <h2>Post-Training Capabilities</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Supervised Fine-Tuning (SFT)</h3>
+          <p>Curated domain trajectories, structured JSON/tool-calling schemas, and multi-turn reasoning traces.</p>
+        </article>
+        <article class="card">
+          <h3>Preference Alignment (DPO / GRPO)</h3>
+          <p>Direct Preference Optimization and Reinforcement Learning with Verifiable Rewards for code, math, and policy adherence.</p>
+        </article>
+        <article class="card">
+          <h3>Red-Teaming & Eval Harnesses</h3>
+          <p>Automated adversarial suites and hallucination benchmarks built before a single weight hits production.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="estimator" class="estimator-section">
+      <h2>Interactive Post-Training Scope Estimator</h2>
+      <div class="estimator-box">
+        <label for="model-size">Target Model Parameter Class</label>
+        <select id="model-size">
+          <option value="8">Compact (7B – 8B parameters)</option>
+          <option value="32" selected>Mid-Scale (27B – 32B parameters)</option>
+          <option value="70">Frontier Open-Weight (70B+ parameters)</option>
+        </select>
+
+        <label for="stage">Alignment Stage</label>
+        <select id="stage">
+          <option value="1">SFT Only (Domain Adaptation)</option>
+          <option value="1.6" selected>SFT + DPO (Behavioral Alignment)</option>
+          <option value="2.3">Full Pipeline (SFT + RLVR + Red-Team Eval)</option>
+        </select>
+
+        <label for="samples">Curated Training Examples: <span id="samples-val">10,000</span></label>
+        <input type="range" id="samples" min="2000" max="50000" step="2000" value="10000" />
+
+        <div class="result-panel">
+          <div>
+            <span class="label">Estimated Turnaround</span>
+            <strong id="turnaround">2.5 Weeks</strong>
+          </div>
+          <div>
+            <span class="label">Indicative Compute & Curation</span>
+            <strong id="estimate">$11,200</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p>AlignForge AI • Deployed automatically via GitHub + Google Cloud Run</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
