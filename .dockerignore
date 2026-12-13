@@ -1,0 +1,16 @@
+# Keep the image to the site files only
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+amplify.yml
+README.md
+docs/
+*.md
+.vscode/
+.idea/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

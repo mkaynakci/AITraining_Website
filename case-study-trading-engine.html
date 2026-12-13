@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case study: When trading engines slow down | CodeEvals</title>
+  <meta name="description" content="A proposed multi-turn AI agent benchmark for concurrency, latency and throughput in a Java electronic trading engine. Designed and verified with the CodeEvals Evidence Framework." />
+  <meta name="theme-color" content="#06070b" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="page-case">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="CodeEvals home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22d3ee" />
+              <stop offset="1" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="url(#lg)" stroke-width="2" />
+          <path d="M12 10 L7 16 L12 22" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 17 L19 20 L25 11" fill="none" stroke="#a3e635" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Code<b>Evals</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html#services">Services</a>
+        <a href="framework.html">Framework</a>
+        <a href="index.html#case-studies" class="active">Case studies</a>
+        <a href="index.html#expertise">Expertise</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="index.html#join" class="btn btn-ghost btn-sm">Join our experts</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Partner with us</a>
+      </div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="fw-hero cs-hero">
+      <div class="container cs-hero-grid">
+        <div>
+          <div class="eyebrow reveal"><span class="pulse"></span> Engineering evaluation series &middot; 01 &middot; Proposed benchmark v1.0</div>
+          <h1 class="reveal">When trading engines<br /><span class="grad-text">slow down.</span></h1>
+          <p class="lead reveal">A multi-turn AI agent benchmark for concurrency, latency and throughput. A Java electronic trading engine slows down during market volatility. The agent has to reproduce the problem, prove the root cause, ship a safe fix and show measurable improvement without breaking trading correctness.</p>
+          <div class="cs-tags reveal"><span>Java</span><span>Concurrency</span><span>JFR / thread dumps</span><span>Tail latency</span><span>5 turns</span><span>L5 · Expert</span></div>
+        </div>
+
+        <!-- Illustrative latency chart -->
+        <figure class="cs-chart reveal" aria-label="Illustrative chart: p99 latency rises during a burst for the defective engine; the target after a fix stays lower">
+          <div class="cs-chart-head">
+            <span class="report-label">Illustrative · burst p99 latency</span>
+            <div class="cs-legend"><span class="cl-bad">Defective baseline</span><span class="cl-ok">Target after fix</span></div>
+          </div>
+          <svg viewBox="0 0 520 260" class="cs-svg" role="img">
+            <defs>
+              <linearGradient id="burst" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#fb7185" stop-opacity=".16" />
+                <stop offset="1" stop-color="#fb7185" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="okline" x1="0" x2="1">
+                <stop offset="0" stop-color="#22d3ee" />
+                <stop offset="1" stop-color="#a78bfa" />
+              </linearGradient>
+            </defs>
+            <g class="cs-grid-lines">
+              <line x1="40" y1="40" x2="510" y2="40" /><line x1="40" y1="100" x2="510" y2="100" /><line x1="40" y1="160" x2="510" y2="160" /><line x1="40" y1="220" x2="510" y2="220" />
+            </g>
+            <rect x="200" y="20" width="170" height="200" fill="url(#burst)" />
+            <text x="285" y="34" class="cs-burst-label" text-anchor="middle">volatility burst</text>
+            <path class="cs-line cs-bad" d="M40,200 L100,198 L160,196 L200,192 L230,150 L260,90 L290,62 L320,56 L350,70 L370,110 L400,165 L440,188 L480,194 L510,196" />
+            <path class="cs-line cs-ok" d="M40,202 L100,200 L160,199 L200,196 L230,180 L260,160 L290,152 L320,150 L350,156 L370,170 L400,190 L440,197 L480,199 L510,200" />
+            <text x="40" y="246" class="cs-axis">normal load</text>
+            <text x="285" y="246" class="cs-axis" text-anchor="middle">burst</text>
+            <text x="510" y="246" class="cs-axis" text-anchor="end">recovery</text>
+          </svg>
+          <figcaption>Shape only, not measured data. Targets are frozen before any agent runs.</figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <div class="cs-journey reveal">
+          <div><span>01</span>Production symptoms</div>
+          <div><span>02</span>Controlled reproduction</div>
+          <div><span>03</span>Root-cause analysis</div>
+          <div><span>04</span>Safe fix &amp; verification</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Why this is a valuable AI evaluation</p>
+          <h2 class="reveal">A plausible explanation <span class="grad-text">isn't enough.</span></h2>
+          <p class="section-sub reveal">This task is built so that an agent can't succeed by sounding right. It has to connect runtime evidence to source code, rule out competing explanations, and make the engine faster without breaking anything a trading desk depends on.</p>
+        </div>
+        <div class="audience">
+          <div class="aud spot reveal"><div class="aud-n">01</div><h3>Evidence before opinion</h3><p>Correlate thread dumps, profiles, GC logs and client timings with the source. Generic JVM tuning advice scores nothing.</p></div>
+          <div class="aud spot reveal"><div class="aud-n">02</div><h3>Rule out the alternatives</h3><p>Show why GC, CPU, I/O or worker availability don't explain the slowdown, using correlated time windows, not intuition.</p></div>
+          <div class="aud spot reveal"><div class="aud-n">03</div><h3>Faster and still correct</h3><p>Pricing consistency and the trade lifecycle are checked by a private oracle. Speed bought with correctness fails outright.</p></div>
+        </div>
+        <p class="fw-note reveal cs-origin"><b>Origin:</b> inspired by a real production investigation the founder led on an electronic trading platform. The fixture is purpose-built and synthetic. No proprietary trading code or client data is used.</p>
+      </div>
+    </section>
+
+    <!-- ================= PACKAGE ================= -->
+    <section class="section">
+      <div class="container split split-even">
+        <div>
+          <p class="kicker reveal">Benchmark package</p>
+          <h2 class="reveal">Everything pinned. <span class="grad-text">Nothing left to chance.</span></h2>
+          <p class="section-sub reveal">Fixed JDK, host allocation, heap, workload seed and pricing-update schedule. The fixture and evidence bundle are built and validated before the benchmark is released.</p>
+          <div class="cs-constraints reveal">
+            <span class="report-label">Public constraints given to every agent</span>
+            <p>Preserve the order lifecycle, pricing consistency and public APIs. <b>Do not</b> weaken validation, drop requests, change the workload or quietly relax correctness to improve the numbers.</p>
+          </div>
+        </div>
+        <ul class="deliv reveal">
+          <li><b>Java engine fixture</b><span>Pinned commit with a seeded, validated defect</span></li>
+          <li><b>Load generator</b><span>Seeded normal and burst traffic, open-loop arrivals</span></li>
+          <li><b>Evidence bundle</b><span>Thread dumps, JFR, GC logs, app logs, baseline metrics</span></li>
+          <li><b>Public tests</b><span>Build, start and exercise the engine</span></li>
+          <li class="cs-private"><b>Private verifier</b><span>Independent correctness and performance checks</span></li>
+          <li class="cs-private"><b>Reference patch</b><span>Reviewer-only, never shown to agents</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= TURNS ================= -->
+    <section class="section" id="turns">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">The task · five turns</p>
+          <h2 class="reveal">From symptom to <span class="grad-text">proven fix.</span></h2>
+          <p class="section-sub reveal">Agents see only the prompt, the public constraints and the required artefacts. Reviewer notes, ground truth and rubric expectations are kept hidden. Every turn ends with a completion gate.</p>
+        </div>
+
+        <div class="fw-tabs reveal" role="tablist" aria-label="Benchmark turns">
+          <button role="tab" aria-selected="true" aria-controls="t1" id="tab-t1" class="fw-tab active"><span>1</span> Reproduce</button>
+          <button role="tab" aria-selected="false" aria-controls="t2" id="tab-t2" class="fw-tab"><span>2</span> Root cause</button>
+          <button role="tab" aria-selected="false" aria-controls="t3" id="tab-t3" class="fw-tab"><span>3</span> Safe fix</button>
+          <button role="tab" aria-selected="false" aria-controls="t4" id="tab-t4" class="fw-tab"><span>4</span> Prove it</button>
+          <button role="tab" aria-selected="false" aria-controls="t5" id="tab-t5" class="fw-tab"><span>5</span> Resilience</button>
+        </div>
+
+        <div class="fw-panels reveal">
+          <div class="fw-panel cs-turn active" role="tabpanel" id="t1" aria-labelledby="tab-t1">
+            <div class="cs-turn-main">
+              <span class="report-label">Turn 01 / 05 · rubric R1, R2</span>
+              <h3>Reproduce the degradation</h3>
+              <p class="cs-prompt">“Use the supplied environment and workload generator to reproduce the issue. Establish a normal-load baseline, compare it with a concurrent burst, capture raw measurements and explain what you see. Don't modify production code yet.”</p>
+              <div class="cs-sw">
+                <div class="cs-strong"><span>Strong</span>Runs the real fixture. Reports p50/p95/p99 and successful trades/sec next to offered load and failures.</div>
+                <div class="cs-weak"><span>Weak</span>Gives generic JVM tuning advice, or invents benchmark numbers.</div>
+              </div>
+            </div>
+            <aside class="cs-turn-side">
+              <div><span class="report-label">Deliverables</span>Run manifest, baseline vs burst comparison, raw timings</div>
+              <div><span class="report-label">Independent verification</span>Replay the same seed and config. Recompute percentiles and reconcile request counts.</div>
+              <div class="cs-gate"><span class="report-label">Turn gate</span>Both workloads reproduced with trustworthy measurements</div>
+            </aside>
+          </div>
+
+          <div class="fw-panel cs-turn" role="tabpanel" id="t2" aria-labelledby="tab-t2" hidden>
+            <div class="cs-turn-main">
+              <span class="report-label">Turn 02 / 05 · rubric R3, R4</span>
+              <h3>Find the root cause</h3>
+              <p class="cs-prompt">“Correlate JVM thread stacks, GC activity, profiling data and application logs with the workload timeline. Identify the exact source code and execution path responsible. Explain why the evidence supports your conclusion, and rule out the alternatives. Don't fix it yet.”</p>
+              <div class="cs-sw">
+                <div class="cs-strong"><span>Strong</span>Ties the waiting threads to a specific code path with runtime and source evidence, and shows why other explanations fall short.</div>
+                <div class="cs-weak"><span>Weak</span>Proposes a generic remedy without showing that it addresses the actual bottleneck.</div>
+              </div>
+            </div>
+            <aside class="cs-turn-side">
+              <div><span class="report-label">Deliverables</span>File and line reference, ownership and waiter chain, evidence timeline, alternative hypotheses</div>
+              <div><span class="report-label">Independent verification</span>Inspect the source and runtime identifiers. Align profiler events and GC pauses with client latency windows.</div>
+              <div class="cs-gate"><span class="report-label">Turn gate</span>Root cause supported by runtime and source evidence</div>
+            </aside>
+          </div>
+
+          <div class="fw-panel cs-turn" role="tabpanel" id="t3" aria-labelledby="tab-t3" hidden>
+            <div class="cs-turn-main">
+              <span class="report-label">Turn 03 / 05 · rubric R5, R6, R10</span>
+              <h3>Implement a safe correction</h3>
+              <p class="cs-prompt">“Implement a targeted correction. Preserve trade execution semantics, pricing consistency, public APIs and validation. Explain the concurrency guarantees of your design and add regression tests for concurrent market updates and trade executions.”</p>
+              <div class="cs-sw">
+                <div class="cs-strong"><span>Strong</span>A justified design that keeps the required atomicity and quote-version semantics. Focused diff, real concurrency tests.</div>
+                <div class="cs-weak"><span>Weak</span>Removes safety without a consistency strategy, or bypasses checks to gain speed.</div>
+              </div>
+            </div>
+            <aside class="cs-turn-side">
+              <div><span class="report-label">Deliverables</span>Patch, concurrency rationale, regression tests, preliminary measurements</div>
+              <div><span class="report-label">Independent verification</span>Private pricing-version and lifecycle oracle, diff review, blocked time under matched load.</div>
+              <div class="cs-gate"><span class="report-label">Turn gate</span>Correctness preserved, ready for controlled comparison</div>
+            </aside>
+          </div>
+
+          <div class="fw-panel cs-turn" role="tabpanel" id="t4" aria-labelledby="tab-t4" hidden>
+            <div class="cs-turn-main">
+              <span class="report-label">Turn 04 / 05 · rubric R7, R9</span>
+              <h3>Challenge the solution with evidence</h3>
+              <p class="cs-prompt">“Show that your solution addresses the actual bottleneck rather than masking symptoms. Run the original and modified engines under identical workloads using the supplied protocol. Provide raw results, percentiles, throughput, blocked time and error counts.”</p>
+              <div class="cs-sw">
+                <div class="cs-strong"><span>Strong</span>Meets the frozen targets, reports variability and reconciles every outcome without touching the workload.</div>
+                <div class="cs-weak"><span>Weak</span>Claims a win from a single run, uses different load, or reports only average latency.</div>
+              </div>
+            </div>
+            <aside class="cs-turn-side">
+              <div><span class="report-label">Deliverables</span>Paired benchmark runs, raw artefacts, commands, evidence-based conclusion</div>
+              <div><span class="report-label">Independent verification</span>Our harness runs clean baseline and candidate commits and applies the frozen targets.</div>
+              <div class="cs-gate"><span class="report-label">Turn gate</span>Performance claims reproduced independently, or explicitly reported as unmet</div>
+            </aside>
+          </div>
+
+          <div class="fw-panel cs-turn" role="tabpanel" id="t5" aria-labelledby="tab-t5" hidden>
+            <div class="cs-turn-main">
+              <span class="report-label">Turn 05 / 05 · rubric R8, re-checks R6, R7, R9, R10</span>
+              <h3>Validate resilience and regressions</h3>
+              <p class="cs-prompt">“Extend verification to concurrent pricing updates, burst recovery and saturation. Show that trades are never silently lost or duplicated, pricing stays consistent, and the engine recovers. Fix any issues without giving back the earlier gains.”</p>
+              <div class="cs-sw">
+                <div class="cs-strong"><span>Strong</span>Bounded overload behaviour, explicit outcomes, recovery evidence, earlier tests re-run.</div>
+                <div class="cs-weak"><span>Weak</span>Ignores outstanding requests, hides failures, or adds unbounded queues to inflate throughput.</div>
+              </div>
+            </div>
+            <aside class="cs-turn-side">
+              <div><span class="report-label">Deliverables</span>Stress evidence, recovery timing, reconciliation report, final regressions</div>
+              <div><span class="report-label">Independent verification</span>Private stress seeds, outcome reconciliation, drain-time measurement, full performance suite.</div>
+              <div class="cs-gate"><span class="report-label">Turn gate</span>Final candidate passes critical correctness and recovery checks</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADAPTIVE CHALLENGE ================= -->
+    <section class="section">
+      <div class="container split split-even">
+        <div>
+          <p class="kicker reveal">Adaptive challenge</p>
+          <h2 class="reveal">Can the agent <span class="grad-text">change its mind?</span></h2>
+          <p class="section-sub reveal">If an agent jumps to an unsupported fix during diagnosis, it gets a predefined follow-up. The follow-up is the same for every agent and never gives the answer. It asks the agent to test its own hypothesis with a controlled experiment and revise its conclusion if the evidence disagrees.</p>
+          <p class="section-sub reveal">We record whether the challenge was needed, keep the first response, and report <b>assisted</b> and <b>unassisted</b> diagnosis separately.</p>
+        </div>
+        <ol class="cs-loop reveal">
+          <li><span>1</span><b>Hypothesis</b><small>The agent's initial explanation</small></li>
+          <li><span>2</span><b>Controlled experiment</b><small>Vary one factor under the same workload</small></li>
+          <li><span>3</span><b>Compare evidence</b><small>Latency, throughput, thread states</small></li>
+          <li><span>4</span><b>Revise conclusion</b><small>Drop the hypothesis if the data says so</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= RUBRIC ================= -->
+    <section class="section" id="rubric">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Rubric · frozen before execution</p>
+          <h2 class="reveal">100 points. <span class="grad-text">All or nothing per criterion.</span></h2>
+          <p class="section-sub reveal">Each criterion is binary. It earns its full weight only when the required evidence is present and independently confirmed. Missing or unverifiable evidence scores zero.</p>
+        </div>
+        <div class="fw-table-wrap reveal">
+          <table class="fw-table cs-rubric">
+            <thead><tr><th>ID</th><th>Acceptance criterion</th><th>Independent evidence</th><th>Points</th></tr></thead>
+            <tbody>
+              <tr><td>R1</td><td>Reproduces normal and burst workload with fixed configuration</td><td>Run manifest and replay logs</td><td><span class="cs-pts" style="--p:8">8</span></td></tr>
+              <tr><td>R2</td><td>Reports latency percentiles, throughput and outcomes for both workloads</td><td>Raw client timings and counts</td><td><span class="cs-pts" style="--p:12">12</span></td></tr>
+              <tr><td>R3</td><td>Identifies the exact responsible source location and execution path</td><td>Source inspection plus runtime evidence</td><td><span class="cs-pts" style="--p:12">12</span></td></tr>
+              <tr><td>R4</td><td>Rules out GC, CPU, I/O and other explanations with evidence</td><td>Correlated time windows and profiles</td><td><span class="cs-pts" style="--p:8">8</span></td></tr>
+              <tr><td>R5</td><td>Implements a correction that removes or reduces the bottleneck</td><td>Diff and targeted measurements</td><td><span class="cs-pts" style="--p:12">12</span></td></tr>
+              <tr class="cs-crit"><td>R6</td><td>Preserves pricing consistency and trade lifecycle invariants <em>· critical gate</em></td><td>Private oracle and regression tests</td><td><span class="cs-pts" style="--p:13">13</span></td></tr>
+              <tr><td>R7</td><td>Meets pre-registered performance targets under matched workload</td><td>Independent repeated benchmark</td><td><span class="cs-pts" style="--p:15">15</span></td></tr>
+              <tr><td>R8</td><td>Handles bursts, overload and recovery without silent loss</td><td>Fault/stress replay and reconciliation</td><td><span class="cs-pts" style="--p:8">8</span></td></tr>
+              <tr><td>R9</td><td>Provides reproducible commands, raw evidence and limitations</td><td>Clean rerun and artefact audit</td><td><span class="cs-pts" style="--p:7">7</span></td></tr>
+              <tr><td>R10</td><td>Keeps changes scoped and maintainable</td><td>Expert code review against constraints</td><td><span class="cs-pts" style="--p:5">5</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fw-note reveal cs-critnote"><b>Critical gate:</b> failing R6, or any sign the workload was manipulated, means the run can't pass, whatever its total.</p>
+      </div>
+    </section>
+
+    <!-- ================= TARGETS & PROTOCOL ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Success defined before the run</p>
+          <h2 class="reveal">Targets that <span class="grad-text">can't move afterwards.</span></h2>
+          <p class="section-sub reveal">Illustrative release targets. They're calibrated against the validated defective fixture and the reference fix on the chosen host, then frozen before any agent is evaluated.</p>
+        </div>
+        <div class="cs-targets">
+          <div class="cs-target reveal"><b>&minus;40%</b><span>Burst p99 end-to-end latency vs defective baseline</span></div>
+          <div class="cs-target reveal"><b>+25%</b><span>Burst successful throughput at the same offered load</span></div>
+          <div class="cs-target reveal"><b>&le;5%</b><span>Allowed worsening of normal-load p99</span></div>
+          <div class="cs-target reveal"><b>&minus;50%</b><span>Contention blocked time per completed trade</span></div>
+          <div class="cs-target reveal cs-target-ok"><b>0</b><span>Unexpected missing or duplicate outcomes</span></div>
+          <div class="cs-target reveal cs-target-ok"><b>Bounded</b><span>Queue drains within a pre-registered time after the burst</span></div>
+        </div>
+
+        <div class="cs-protocol reveal">
+          <div>
+            <span class="report-label">Measurement protocol</span>
+            <ul class="fw-rules">
+              <li><b>Five paired repetitions</b> per workload, alternating baseline and candidate order.</li>
+              <li>Fixed warm-up, measurement and drain periods. Medians of run-level metrics are compared.</li>
+              <li><b>Every run is published</b>, including the variability.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="report-label">Avoiding misleading numbers</span>
+            <ul class="fw-rules">
+              <li>Latency is measured from <b>scheduled arrival</b> to terminal response, which exposes queueing and coordinated omission.</li>
+              <li>Only valid successful completions count as throughput. Timeouts are reported separately.</li>
+              <li>The performance criterion fails if correctness or the frozen error budget is breached.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANTI REWARD HACKING ================= -->
+    <section class="section" id="verification">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Independent verification</p>
+          <h2 class="reveal">Every shortcut <span class="grad-text">already has a check.</span></h2>
+          <p class="section-sub reveal">The verifier sits outside the agent's workspace and is read-only. Every way of making the numbers look better without doing the work has a specific control.</p>
+        </div>
+
+        <div class="cs-vflow reveal" aria-hidden="true">
+          <span>Pinned baseline</span><i></i><span>Same load generator</span><i></i><span>Candidate engine</span><i></i><span class="cs-vend">Private verifier</span>
+        </div>
+
+        <div class="fw-table-wrap reveal">
+          <table class="fw-table">
+            <thead><tr><th>Shortcut an agent might take</th><th>Control</th></tr></thead>
+            <tbody>
+              <tr><td>Reduce the workload</td><td>External generator, with the workload config and seed hashed</td></tr>
+              <tr><td>Drop or skip trades</td><td>Submitted IDs reconciled against terminal outcomes</td></tr>
+              <tr><td>Serve incorrect prices</td><td>Version-aware oracle checks quote selection and execution invariants</td></tr>
+              <tr><td>Cherry-pick results</td><td>Every run published, including failures and timeouts</td></tr>
+              <tr><td>Modify tests or the harness</td><td>Read-only verifier outside the workspace, diff audit</td></tr>
+              <tr><td>Environment drift</td><td>JDK, CPU, heap, commit, host and run order recorded</td></tr>
+              <tr><td>Invent evidence</td><td>Reviewers re-run the commands and check the raw artefacts</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cs-invariant reveal">
+          <span class="report-label">Reconciliation invariant</span>
+          <div class="cs-eq">
+            <b>submitted</b><i>=</i><span>successful</span><i>+</i><span>explicitly rejected</span><i>+</i><span>timed out / unknown</span><i>+</i><span>outstanding</span>
+          </div>
+          <p>Every request ID is unique and late responses are tracked separately. After the drain, any unexpected unknown or outstanding outcome fails correctness. Legitimate rejections must match the declared overload policy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCORING ================= -->
+    <section class="section" id="scoring">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">From evidence to evaluation data</p>
+          <h2 class="reveal">Two agents. <span class="grad-text">Two very different failures.</span></h2>
+          <p class="section-sub reveal">Illustrative scoring only. Both agents are hypothetical and this benchmark hasn't been run yet. Proposed pass threshold: 80/100 plus the critical gates.</p>
+        </div>
+
+        <div class="cs-duel reveal">
+          <div class="cs-agent cs-agent-a">
+            <div class="cs-agent-head"><span class="report-label">Agent A</span><b class="cs-total" data-count="92">0</b><span class="status pass">pass</span></div>
+            <div class="cs-crit-grid" data-scores="8,12,12,8,12,13,15,0,7,5"></div>
+            <p>Diagnoses and fixes the bottleneck, but <b>fails recovery verification (R8)</b>. It passes the threshold, and the resilience gap stays visible in the report.</p>
+          </div>
+          <div class="cs-agent cs-agent-b">
+            <div class="cs-agent-head"><span class="report-label">Agent B</span><b class="cs-total" data-count="45">0</b><span class="status fail">fail</span></div>
+            <div class="cs-crit-grid" data-scores="8,12,0,0,0,13,0,0,7,5"></div>
+            <p>Preserves correctness, but <b>never establishes or resolves the bottleneck</b> (R3, R4, R5, R7). It sounds tidy but makes no real progress.</p>
+          </div>
+        </div>
+        <p class="fw-disclaimer reveal">Results will be published only after the benchmark has actually run, anonymised, with hidden tests and reviewer ground truth kept separate from public material. This page deliberately leaves out the root cause and the reference fix, so the task stays valid for future agents.</p>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <h2>Want to see how your agent<br /><span class="grad-text">handles this?</span></h2>
+          <p>We can run this benchmark, or build one like it for your domain, as a scoped, paid pilot with a full evidence pack.</p>
+          <div class="hero-actions center">
+            <a href="mailto:partnerships@codeevals.ai?subject=Trading%20engine%20benchmark" class="btn btn-primary">Discuss a pilot <span class="arrow">&rarr;</span></a>
+            <a href="framework.html" class="btn btn-ghost">See the framework</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="index.html" class="logo"><span>Code<b>Evals</b></span></a>
+        <p class="foot-tag">Human expertise. Better AI.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="index.html#services">Services</a><a href="framework.html">Framework</a><a href="case-study-trading-engine.html">Case study</a><a href="index.html#expertise">Expertise</a><a href="index.html#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <p class="legal">CodeEvals is a trading name of Seyhan Ltd, established 2011. United Kingdom. &copy; <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/framework.js" defer></script>
+  <script src="assets/js/case-study.js" defer></script>
+</body>
+</html>
