@@ -1,4 +1,6 @@
-# CodeEvals Evidence Framework v2.0
+# CodeEvals Evidence Framework (CEF) v2.0
+
+*Expert-led AI evaluation methodology.*
 
 *Real-world engineering challenges. Controlled execution. Evidence over assertions.*
 
@@ -10,7 +12,7 @@ Status: **proposed methodology**. Version 2.0 builds on Framework v1.0 and the E
 
 | Area | v1.0 | v2.0 |
 |---|---|---|
-| Structure | 6 sequential steps | 4 phases, 10 stages, 4 hard quality gates |
+| Structure | 6 sequential steps | 4 phases (Task Engineering, Controlled Execution, Independent Verification, Quality Assurance), 10 stages, 4 hard quality gates |
 | Rubric quality | Atomic, objective, verifiable, calibrated | Adds **discriminating**: every rubric is validated against a golden, a null and a flawed solution before use |
 | Agent claims | "Do not award credit for claims" | **Claim ledger**: every claim is recorded as verified, contradicted or unverifiable, and reported as a *claim accuracy* metric |
 | Run count | One run per agent | **k trials per agent** (k ≥ 3 by default); reports mean, spread, pass@k and pass^k |
@@ -38,7 +40,7 @@ Status: **proposed methodology**. Version 2.0 builds on Framework v1.0 and the E
 ## 3. Lifecycle: 4 phases, 10 stages, 4 gates
 
 ```
-DESIGN                          EXECUTE                     VERIFY                        ASSURE
+01 TASK ENGINEERING            02 CONTROLLED EXECUTION     03 INDEPENDENT VERIFICATION   04 QUALITY ASSURANCE
 01 Task authoring               05 Environment freeze       07 Independent verification   09 Scoring & review
 02 Complexity classification    06 Controlled execution     08 Claim audit                10 Evidence pack
 03 Turn engineering                (k trials per agent)
@@ -57,7 +59,7 @@ DESIGN                          EXECUTE                     VERIFY              
 
 ---
 
-## 4. Design phase
+## 4. Phase 1: Task Engineering
 
 ### 4.1 Task authoring
 Discover → Define → Qualify → Approve.
@@ -134,7 +136,7 @@ Performance targets are set for each task and measured against a documented base
 
 ---
 
-## 5. Execute phase
+## 5. Phase 2: Controlled Execution
 
 ### 5.1 Environment freeze
 Pinned container image (digest), dependency lockfiles, tool and model versions, seeds, hardware profile, and network policy. All recorded in an **environment manifest**.
@@ -147,7 +149,7 @@ Pinned container image (digest), dependency lockfiles, tool and model versions, 
 
 ---
 
-## 6. Verify phase
+## 6. Phase 3: Independent Verification
 
 ### 6.1 Independent verification
 Evidence is collected by the evaluator, never by the agent:
@@ -186,7 +188,7 @@ Other findings are rated **Major** (a significant defect that's still acceptable
 
 ---
 
-## 7. Assure phase
+## 7. Phase 4: Quality Assurance
 
 ### 7.1 Scorecard
 The default weights can be configured per engagement and are fixed at G1.

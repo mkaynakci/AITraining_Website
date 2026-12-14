@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case studies | CodeEvals Research</title>
+  <meta name="description" content="A library of original engineering benchmarks for evaluating AI coding agents." />
+  <meta name="theme-color" content="#06070b" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/boot.js"></script>
+</head>
+<body data-nav="research">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- LAYOUT:HEADER:START -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="CodeEvals home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22d3ee" />
+              <stop offset="1" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="none" stroke="url(#lg)" stroke-width="2" />
+          <path d="M12 10 L7 16 L12 22" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 17 L19 20 L25 11" fill="none" stroke="#a3e635" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Code<b>Evals</b></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Solutions</button>
+          <div class="nav-menu">
+            <a href="research.html#coding"><b>AI Coding Evaluation</b><span>Agents measured on real engineering work</span></a>
+            <a href="research.html#data"><b>AI Training Data</b><span>Expert tasks, golden solutions, preferences</span></a>
+            <a href="research.html#benchmarks"><b>Benchmark Development</b><span>Private, reproducible environments</span></a>
+            <a href="experts.html"><b>Expert Workforce</b><span>Managed teams and subcontracting</span></a>
+            <a href="research.html#assurance"><b>Enterprise AI Assurance</b><span>Verify AI-generated code before you ship it</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Expert Network</button>
+          <div class="nav-menu">
+            <a href="experts.html"><b>Managed expert teams</b><span>Engineering capacity for AI training</span></a>
+            <a href="expert-network.html#domains"><b>Technical domains</b><span>Where our experts work</span></a>
+            <a href="expert-network.html#profiles"><b>Expert profiles</b><span>The calibre of people we provide</span></a>
+            <a href="expert-network.html#screening"><b>Screening process</b><span>How every expert is vetted</span></a>
+            <a href="expert-network.html#apply"><b>Become an expert</b><span>Apply to join the network</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Academy</button>
+          <div class="nav-menu">
+            <a href="academy.html"><b>Corporate training</b><span>Programmes for engineering teams</span></a>
+            <a href="academy.html#workshops"><b>Technical workshops</b><span>Hands-on, 1 to 2 days</span></a>
+            <a href="academy.html#financial-services"><b>Financial services AI</b><span>Safe adoption in critical systems</span></a>
+          </div>
+        </div>
+        <div class="nav-item is-active">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Research</button>
+          <div class="nav-menu">
+            <a href="framework.html"><b>Evidence Framework</b><span>Our evaluation methodology (CEF)</span></a>
+            <a href="case-studies.html"><b>Case studies</b><span>Engineering benchmark library</span></a>
+            <a href="case-studies.html#whitepapers"><b>Whitepapers</b><span>Coming soon</span></a>
+            <a href="case-studies.html#results"><b>Benchmark results</b><span>Published after real runs</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Company</button>
+          <div class="nav-menu">
+            <a href="about.html"><b>About us</b><span>Who we are and why</span></a>
+            <a href="about.html#leadership"><b>Leadership</b><span>The engineers behind CodeEvals</span></a>
+            <a href="security.html"><b>Security &amp; Quality</b><span>How we protect your work</span></a>
+            <a href="expert-network.html#apply"><b>Careers</b><span>Join the expert network</span></a>
+            <a href="contact.html"><b>Contact</b><span>Proposals and partnerships</span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="expert-network.html#apply" class="btn btn-ghost btn-sm">Become an expert</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Partner with us</a>
+      </div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <!-- LAYOUT:HEADER:END -->
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow reveal"><span class="pulse"></span> Research &middot; Engineering evaluation series</div>
+        <h1 class="reveal">The case study<br /><span class="grad-text">library.</span></h1>
+        <p class="lead reveal">Original, publishable benchmarks drawn from the kinds of systems we evaluate AI agents on. None of them disclose confidential customer tasks or proprietary evaluation material.</p>
+        <div class="includes reveal">
+          <span>Business problem</span><span>Task complexity</span><span>Multi-turn prompts</span><span>Evaluation rubric</span><span>Independent verification</span><span>Findings</span><span>Sample report</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="case-grid">
+          <a href="case-study-trading-engine.html" class="case-card reveal anchor" id="cs-01">
+            <div class="case-art c-perf"><svg viewBox="0 0 300 150" aria-hidden="true"><polyline points="0,120 60,118 110,112 140,60 165,30 190,38 215,90 250,112 300,116" fill="none" stroke="#fb7185" stroke-width="3" /><polyline points="0,122 60,120 110,116 140,98 165,90 190,92 215,108 250,118 300,120" fill="none" stroke="#a5b4fc" stroke-width="3" /></svg><span class="case-num">01</span><span class="status-pill sp-live">Published</span></div>
+            <div class="case-body"><span class="case-k">Case study 01 &middot; Performance</span><h3>When trading engines slow down</h3><p>Concurrency, latency and throughput evaluation. Five gated turns, a private correctness oracle and frozen performance targets.</p><span class="link-more">Read the case study <span class="arrow">&rarr;</span></span></div>
+          </a>
+          <div class="case-card reveal anchor" id="cs-02">
+            <div class="case-art c-dist"><svg viewBox="0 0 300 150" aria-hidden="true"><g stroke="#67e8f9" stroke-width="2" fill="none"><line x1="40" y1="75" x2="150" y2="35" /><line x1="40" y1="75" x2="150" y2="75" /><line x1="40" y1="75" x2="150" y2="115" /><line x1="150" y1="35" x2="260" y2="75" /><line x1="150" y1="75" x2="260" y2="75" /><line x1="150" y1="115" x2="260" y2="75" /></g><g fill="#0b0e18" stroke="#a5b4fc" stroke-width="2"><circle cx="40" cy="75" r="9" /><circle cx="150" cy="35" r="9" /><circle cx="150" cy="75" r="9" /><circle cx="150" cy="115" r="9" /><circle cx="260" cy="75" r="9" /></g></svg><span class="case-num">02</span><span class="status-pill sp-prep">In preparation</span></div>
+            <div class="case-body"><span class="case-k">Case study 02 &middot; Distributed systems</span><h3>Decoupling a GPS tracking platform</h3><p>Kafka, message ordering, recovery and idempotency.</p><span class="soon">Coming soon</span></div>
+          </div>
+          <div class="case-card reveal anchor" id="cs-03">
+            <div class="case-art c-jvm"><svg viewBox="0 0 300 150" aria-hidden="true"><g fill="#fbbf24" opacity=".8"><rect x="40" y="90" width="16" height="30" rx="3" /><rect x="64" y="70" width="16" height="50" rx="3" /><rect x="88" y="100" width="16" height="20" rx="3" /><rect x="112" y="50" width="16" height="70" rx="3" /><rect x="136" y="80" width="16" height="40" rx="3" /><rect x="160" y="60" width="16" height="60" rx="3" /><rect x="184" y="95" width="16" height="25" rx="3" /><rect x="208" y="40" width="16" height="80" rx="3" /><rect x="232" y="85" width="16" height="35" rx="3" /></g></svg><span class="case-num">03</span><span class="status-pill sp-prep">In preparation</span></div>
+            <div class="case-body"><span class="case-k">Case study 03 &middot; JVM engineering</span><h3>Building a JVM time machine</h3><p>Instrumentation, monitoring and allocation overhead.</p><span class="soon">Coming soon</span></div>
+          </div>
+          <div class="case-card reveal anchor" id="cs-04">
+            <div class="case-art c-full"><svg viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="#bef264" stroke-width="2"><rect x="40" y="30" width="80" height="90" rx="6" /><line x1="40" y1="52" x2="120" y2="52" /><rect x="180" y="30" width="80" height="90" rx="6" /><line x1="180" y1="52" x2="260" y2="52" /><path d="M120 86 C150 86 150 70 180 70" stroke="#67e8f9" /></g></svg><span class="case-num">04</span><span class="status-pill sp-prep">In preparation</span></div>
+            <div class="case-body"><span class="case-k">Case study 04 &middot; Full stack</span><h3>Intelligent database design</h3><p>Schema validation, versioning and rollback.</p><span class="soon">Coming soon</span></div>
+          </div>
+          <div class="case-card reveal anchor" id="cs-05">
+            <div class="case-art c-front"><svg viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="#f0abfc" stroke-width="2"><rect x="50" y="28" width="200" height="94" rx="10" /><line x1="70" y1="54" x2="190" y2="54" stroke-width="6" stroke-linecap="round" /><line x1="70" y1="74" x2="230" y2="74" stroke-width="4" stroke-linecap="round" opacity=".7" /><line x1="70" y1="92" x2="160" y2="92" stroke-width="4" stroke-linecap="round" opacity=".7" /><line x1="196" y1="44" x2="196" y2="64" stroke="#a5b4fc" stroke-width="2" /></g></svg><span class="case-num">05</span><span class="status-pill sp-prep">In preparation</span></div>
+            <div class="case-body"><span class="case-k">Case study 05 &middot; Frontend</span><h3>Rich text in collaborative applications</h3><p>Complex UI behaviour and backward compatibility.</p><span class="soon">Coming soon</span></div>
+          </div>
+          <div class="case-card reveal anchor" id="cs-06">
+            <div class="case-art c-iot"><svg viewBox="0 0 300 150" aria-hidden="true"><g fill="#34d399"><circle cx="60" cy="50" r="6" /><circle cx="100" cy="90" r="6" /><circle cx="150" cy="45" r="6" opacity=".35" /><circle cx="195" cy="100" r="6" /><circle cx="240" cy="55" r="6" /></g><g fill="none" stroke="#34d399" stroke-width="1.5" opacity=".5"><circle cx="60" cy="50" r="16" /><circle cx="195" cy="100" r="16" /><circle cx="240" cy="55" r="16" /></g></svg><span class="case-num">06</span><span class="status-pill sp-prep">In preparation</span></div>
+            <div class="case-body"><span class="case-k">Case study 06 &middot; IoT</span><h3>Device availability at scale</h3><p>Lifecycle management and operational resilience.</p><span class="soon">Coming soon</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section anchor" id="whitepapers">
+      <div class="container split split-even">
+        <div>
+          <p class="kicker reveal">Whitepapers</p>
+          <h2 class="reveal">The Evidence Framework, <span class="grad-text">in depth.</span></h2>
+          <p class="section-sub reveal">A full methodology whitepaper is in preparation. It will be backed by pilot benchmark experiments and cover task engineering, controlled execution, independent verification and quality assurance.</p>
+          <div class="hero-actions reveal">
+            <a href="framework.html" class="btn btn-primary">Read the framework overview <span class="arrow">&rarr;</span></a>
+            <a href="contact.html?type=proposal" class="btn btn-ghost">Request early access</a>
+          </div>
+        </div>
+        <div class="anchor reveal" id="results">
+          <p class="kicker">Benchmark results</p>
+          <div class="notice"><b>No results published yet.</b> We'll publish anonymised benchmark results only after real runs, with every trial, the variability and the evidence pack. Example scores on this site are clearly labelled as illustrative.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <h2>Want a benchmark like these <span class="grad-text">for your domain?</span></h2>
+          <p>We design private, reproducible benchmarks to your requirements.</p>
+          <div class="hero-actions center">
+            <a href="contact.html?type=proposal" class="btn btn-primary">Request a proposal <span class="arrow">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LAYOUT:FOOTER:START -->
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a href="index.html" class="logo"><span>Code<b>Evals</b></span></a>
+          <p class="foot-tag">Human expertise. Better AI.</p>
+          <p class="foot-msg">Real engineers. Real engineering challenges. Verifiable AI performance.</p>
+          <a href="contact.html" class="btn btn-primary btn-sm">Partner with us <span class="arrow">&rarr;</span></a>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><h5>Solutions</h5><a href="research.html#coding">AI Coding Evaluation</a><a href="research.html#data">AI Training Data</a><a href="research.html#benchmarks">Benchmark Development</a><a href="experts.html">Expert Workforce</a><a href="research.html#assurance">Enterprise AI Assurance</a></div>
+          <div><h5>Expert Network</h5><a href="expert-network.html#domains">Technical domains</a><a href="expert-network.html#profiles">Expert profiles</a><a href="expert-network.html#screening">Screening process</a><a href="expert-network.html#apply">Become an expert</a></div>
+          <div><h5>Academy</h5><a href="academy.html">Corporate training</a><a href="academy.html#workshops">Technical workshops</a><a href="academy.html#financial-services">Financial services AI</a></div>
+          <div><h5>Research</h5><a href="framework.html">Evidence Framework</a><a href="case-studies.html">Case studies</a><a href="case-study-trading-engine.html">Trading engine benchmark</a></div>
+          <div><h5>Company</h5><a href="about.html">About us</a><a href="about.html#leadership">Leadership</a><a href="security.html">Security &amp; Quality</a><a href="contact.html">Contact</a></div>
+        </nav>
+      </div>
+      <div class="legal">
+        <p>&copy; <span id="year">2026</span> CodeEvals. United Kingdom.</p>
+        <!-- TODO before launch: add registered company details here (company number, registered office) -->
+        <p class="legal-links"><a href="privacy.html">Privacy notice</a><a href="security.html">Security &amp; Quality</a><a href="contact.html">Contact</a></p>
+      </div>
+    </div>
+  </footer>
+  <!-- LAYOUT:FOOTER:END -->
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
