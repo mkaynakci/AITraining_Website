@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CodeEvals | Human expertise. Better AI.</title>
-  <meta name="description" content="CodeEvals is a UK-based specialist AI evaluation and training company. Senior software engineers evaluate coding agents, build benchmarks and produce expert training data for AI labs." />
+  <meta name="description" content="CodeEvals is a UK-based specialist AI evaluation and expert services company. Expert-led AI evaluation, managed technical teams and enterprise AI training, built on production engineering standards." />
   <meta name="theme-color" content="#06070b" />
   <meta property="og:title" content="CodeEvals | Human expertise. Better AI." />
-  <meta property="og:description" content="Senior software engineers who evaluate, verify and improve AI coding agents." />
+  <meta property="og:description" content="Real engineers. Real engineering challenges. Verifiable AI performance." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://codeevals.ai" />
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
@@ -15,17 +15,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/boot.js"></script>
 </head>
-<body>
+<body data-nav="">
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
   <div class="bg-noise" aria-hidden="true"></div>
 
-  <!-- ================= NAV ================= -->
+  <!-- LAYOUT:HEADER:START -->
   <header class="nav" id="top">
     <div class="container nav-inner">
-      <a href="#top" class="logo" aria-label="CodeEvals home">
+      <a href="index.html" class="logo" aria-label="CodeEvals home">
         <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
           <defs>
             <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
@@ -39,41 +40,86 @@
         </svg>
         <span>Code<b>Evals</b></span>
       </a>
+
       <nav class="nav-links" aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="framework.html">Framework</a>
-        <a href="#case-studies">Case studies</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#experts">Experts</a>
-        <a href="#about">About</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Solutions</button>
+          <div class="nav-menu">
+            <a href="research.html#coding"><b>AI Coding Evaluation</b><span>Agents measured on real engineering work</span></a>
+            <a href="research.html#data"><b>AI Training Data</b><span>Expert tasks, golden solutions, preferences</span></a>
+            <a href="research.html#benchmarks"><b>Benchmark Development</b><span>Private, reproducible environments</span></a>
+            <a href="experts.html"><b>Expert Workforce</b><span>Managed teams and subcontracting</span></a>
+            <a href="research.html#assurance"><b>Enterprise AI Assurance</b><span>Verify AI-generated code before you ship it</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Expert Network</button>
+          <div class="nav-menu">
+            <a href="experts.html"><b>Managed expert teams</b><span>Engineering capacity for AI training</span></a>
+            <a href="expert-network.html#domains"><b>Technical domains</b><span>Where our experts work</span></a>
+            <a href="expert-network.html#profiles"><b>Expert profiles</b><span>The calibre of people we provide</span></a>
+            <a href="expert-network.html#screening"><b>Screening process</b><span>How every expert is vetted</span></a>
+            <a href="expert-network.html#apply"><b>Become an expert</b><span>Apply to join the network</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Academy</button>
+          <div class="nav-menu">
+            <a href="academy.html"><b>Corporate training</b><span>Programmes for engineering teams</span></a>
+            <a href="academy.html#workshops"><b>Technical workshops</b><span>Hands-on, 1 to 2 days</span></a>
+            <a href="academy.html#financial-services"><b>Financial services AI</b><span>Safe adoption in critical systems</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Research</button>
+          <div class="nav-menu">
+            <a href="framework.html"><b>Evidence Framework</b><span>Our evaluation methodology (CEF)</span></a>
+            <a href="case-studies.html"><b>Case studies</b><span>Engineering benchmark library</span></a>
+            <a href="case-studies.html#whitepapers"><b>Whitepapers</b><span>Coming soon</span></a>
+            <a href="case-studies.html#results"><b>Benchmark results</b><span>Published after real runs</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Company</button>
+          <div class="nav-menu">
+            <a href="about.html"><b>About us</b><span>Who we are and why</span></a>
+            <a href="about.html#leadership"><b>Leadership</b><span>The engineers behind CodeEvals</span></a>
+            <a href="security.html"><b>Security &amp; Quality</b><span>How we protect your work</span></a>
+            <a href="expert-network.html#apply"><b>Careers</b><span>Join the expert network</span></a>
+            <a href="contact.html"><b>Contact</b><span>Proposals and partnerships</span></a>
+          </div>
+        </div>
       </nav>
+
       <div class="nav-cta">
-        <a href="#join" class="btn btn-ghost btn-sm">Join our experts</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Partner with us</a>
+        <a href="expert-network.html#apply" class="btn btn-ghost btn-sm">Become an expert</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Partner with us</a>
       </div>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
+  <!-- LAYOUT:HEADER:END -->
 
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-title">
-          <div class="eyebrow reveal"><span class="pulse"></span> UK-based &middot; Specialist AI evaluation &amp; training</div>
+          <div class="eyebrow reveal"><span class="pulse"></span> United Kingdom &middot; Specialist AI evaluation &amp; expert services</div>
           <h1 class="reveal">Human expertise.<br /><span class="grad-text">Better AI.</span></h1>
         </div>
         <div class="hero-copy">
-          <p class="lead reveal">Senior software engineers who evaluate, verify and improve AI coding agents on real-world software, the way it's actually built, tested and run in production.</p>
+          <p class="lead reveal">We bring real-world engineering expertise to the development, evaluation and adoption of artificial intelligence.</p>
+          <p class="hero-line reveal">Expert-led evaluation &middot; Managed technical teams &middot; Enterprise AI training</p>
           <div class="hero-actions reveal">
-            <a href="#contact" class="btn btn-primary">Start a paid pilot <span class="arrow">&rarr;</span></a>
-            <a href="#methodology" class="btn btn-ghost">See how we evaluate</a>
+            <a href="contact.html" class="btn btn-primary">Partner with us <span class="arrow">&rarr;</span></a>
+            <a href="#divisions" class="btn btn-ghost">Explore our expertise</a>
           </div>
-          <ul class="hero-meta reveal">
-            <li><span class="check">&#10003;</span> Claude Code, Codex &amp; Antigravity</li>
-            <li><span class="check">&#10003;</span> Repository-level tasks</li>
-            <li><span class="check">&#10003;</span> Independent verifiers</li>
-          </ul>
+          <div class="hero-facts reveal">
+            <div><b>20+</b><span>Years in trading-grade engineering</span></div>
+            <div><b>3</b><span>Specialist divisions</span></div>
+            <div><b>UK</b><span>Based. Global reach.</span></div>
+          </div>
         </div>
       </div>
 
@@ -112,14 +158,6 @@
         </div>
       </div>
 
-      <div class="container">
-        <div class="stats reveal">
-          <div class="stat"><div class="stat-num" data-count="20" data-suffix="+">0</div><div class="stat-label">years of production engineering</div></div>
-          <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label">hard quality gates per task</div></div>
-          <div class="stat"><div class="stat-num" data-count="7">0</div><div class="stat-label">weighted scoring dimensions</div></div>
-          <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">complexity levels, L1 to L5</div></div>
-        </div>
-      </div>
     </section>
 
     <!-- ================= MARQUEE ================= -->
@@ -130,101 +168,100 @@
       </div>
     </div>
 
+    <!-- ================= DIVISIONS ================= -->
+    <section class="section anchor" id="divisions">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">What we do</p>
+          <h2 class="reveal">One engineering company. <span class="grad-text">Three ways to work with us.</span></h2>
+          <p class="section-sub reveal">Each division is built on the same foundation: senior engineers who hold AI to the standards of production software.</p>
+        </div>
+        <div class="divisions">
+          <a href="research.html" class="div-card d-research reveal">
+            <span class="div-k">CodeEvals Research</span>
+            <h3>AI evaluation, benchmarks and training data<small>Measure and improve how AI models and coding agents perform on real engineering work.</small></h3>
+            <ul>
+              <li>Coding agent evaluation and comparison</li>
+              <li>Expert-written training data and golden solutions</li>
+              <li>Private, reproducible benchmarks</li>
+              <li>Enterprise AI code assurance</li>
+            </ul>
+            <p class="div-for"><b>For:</b> AI labs, evaluation platforms, enterprises adopting coding agents</p>
+            <span class="link-more">Explore Research <span class="arrow">&rarr;</span></span>
+          </a>
+          <a href="experts.html" class="div-card d-experts reveal">
+            <span class="div-k">CodeEvals Experts</span>
+            <h3>Managed expert teams and subcontracting<small>Screened senior engineers, matched to your project and managed to a quality standard.</small></h3>
+            <ul>
+              <li>Dedicated expert teams</li>
+              <li>Managed evaluation projects</li>
+              <li>Task authoring and technical audits</li>
+              <li>Specialist recruitment against your requirements</li>
+            </ul>
+            <p class="div-for"><b>For:</b> AI labs and AI evaluation companies scaling expert work</p>
+            <span class="link-more">Explore Experts <span class="arrow">&rarr;</span></span>
+          </a>
+          <a href="academy.html" class="div-card d-academy reveal">
+            <span class="div-k">CodeEvals Academy</span>
+            <h3>Corporate AI training and consultancy<small>Help engineering teams adopt AI safely, productively and with their eyes open.</small></h3>
+            <ul>
+              <li>AI-assisted software engineering</li>
+              <li>AI code evaluation and verification</li>
+              <li>AI for financial services</li>
+              <li>AI for technology leaders</li>
+            </ul>
+            <p class="div-for"><b>For:</b> UK engineering teams, banks, fintech and technology leaders</p>
+            <span class="link-more">Explore Academy <span class="arrow">&rarr;</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= MANIFESTO ================= -->
     <section class="manifesto">
       <div class="container narrow">
         <p class="kicker reveal">Why CodeEvals</p>
         <h2 class="big-statement reveal">“All tests pass” <span class="neq">&ne;</span> <span class="grad-text">working software.</span></h2>
-        <p class="reveal">Coding agents are now very good at <em>sounding</em> finished. Real evaluation means building it, running it, reading the diff, and checking the claims against an independent verifier. That takes engineers who have shipped matching engines, trading gateways and distributed systems, not general-purpose annotators.</p>
+        <p class="reveal">Coding agents are now very good at <em>sounding</em> finished. Real evaluation means building it, running it, reading the diff and checking every claim against an independent verifier. That takes engineers who have shipped matching engines, trading gateways and distributed systems. It isn't a job for anonymous annotators.</p>
       </div>
-    </section>
-
-    <!-- ================= SERVICES ================= -->
-    <section class="section" id="services">
       <div class="container">
-        <div class="section-head">
-          <p class="kicker reveal">Services</p>
-          <h2 class="reveal">Everything an AI lab needs<br />to make coding agents <span class="grad-text">genuinely better.</span></h2>
-        </div>
-
-        <div class="bento">
-          <article class="card spot span-2 reveal">
-            <div class="card-icon">◎</div>
-            <h3>Coding Agent Evaluation</h3>
-            <p>Claude Code, Codex and Antigravity measured against realistic engineering tasks for correctness, architecture, security, performance, testing, maintainability and instruction following.</p>
-            <div class="tags"><span>Correctness</span><span>Security</span><span>Performance</span><span>Maintainability</span></div>
-          </article>
-          <article class="card spot reveal">
-            <div class="card-icon">⇄</div>
-            <h3>Model Comparison &amp; Preference Ranking</h3>
-            <p>Head-to-head runs, structured ratings and evidence-based preferences with technical reasoning.</p>
-          </article>
-          <article class="card spot reveal">
-            <div class="card-icon">⌬</div>
-            <h3>AI Training Data</h3>
-            <p>Expert-written tasks, reference implementations, debugging scenarios and annotated responses for SFT, preference learning and RL.</p>
-          </article>
-          <article class="card spot reveal">
-            <div class="card-icon">↻</div>
-            <h3>Agentic Coding Evaluation</h3>
-            <p>Repository exploration, planning, implementation, failure investigation and multi-turn delivery, judged end to end.</p>
-          </article>
-          <article class="card spot reveal">
-            <div class="card-icon">▦</div>
-            <h3>Benchmark Development</h3>
-            <p>Original, reproducible tasks with environments, acceptance criteria, golden solutions and automated verification.</p>
-          </article>
-          <article class="card spot span-2 reveal">
-            <div class="card-icon">⛨</div>
-            <h3>AI Code Quality Assurance</h3>
-            <p>Independent verification of the things agents quietly get wrong: race conditions, resource leaks, concurrency bugs, performance cliffs and silent regressions.</p>
-            <div class="tags"><span>Concurrency</span><span>Resource leaks</span><span>Regressions</span><span>Reward hacking</span></div>
-          </article>
-          <article class="card spot span-2 reveal">
-            <div class="card-icon">◈</div>
-            <h3>Expert Workforce</h3>
-            <p>Screened senior engineers, recruited and managed for your specialist projects.</p>
-          </article>
-          <article class="card spot span-2 reveal">
-            <div class="card-icon">✦</div>
-            <h3>Enterprise AI Training</h3>
-            <p>Workshops that help UK engineering teams adopt coding agents safely and verify their output.</p>
-          </article>
+        <div class="messages reveal">
+          <div><b>Real engineers.</b><span>Senior practitioners with production experience, not a crowd of anonymous annotators.</span></div>
+          <div><b>Real engineering challenges.</b><span>Repository-level, multi-turn tasks built from realistic business needs.</span></div>
+          <div><b>Verifiable AI performance.</b><span>Independent evidence for every result, reproducible on request.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= METHODOLOGY ================= -->
+    <!-- ================= FRAMEWORK ================= -->
     <section class="section" id="methodology">
       <div class="container">
         <div class="section-head">
-          <p class="kicker reveal">The CodeEvals Evidence Framework</p>
-          <h2 class="reveal">Four phases. Four gates. <span class="grad-text">No unverified claims.</span></h2>
-          <p class="section-sub reveal">Every task goes through the same gated lifecycle. Rubrics are tested before agents are, each agent runs several times, and every claim an agent makes is checked against independent evidence.</p>
+          <p class="kicker reveal">CodeEvals Evidence Framework &middot; CEF</p>
+          <h2 class="reveal">Expert-led evaluation, <span class="grad-text">backed by evidence.</span></h2>
+          <p class="section-sub reveal">Our evaluation methodology is built in four phases, each closed by a quality gate. Rubrics are tested before agents are, every agent runs several times, and every claim it makes is checked against independent evidence. CEF v2.0 is a proposed methodology that we are validating through pilot benchmarks.</p>
         </div>
 
         <div class="fw-teaser">
-          <div class="fw-flow-step reveal" data-gate="G1"><span class="fw-flow-k">Phase 1</span><b>Design</b><small>Real repository, invariants, L1&ndash;L5 complexity, multi-turn script, discriminating rubric</small></div>
-          <div class="fw-flow-step reveal" data-gate="G2"><span class="fw-flow-k">Phase 2</span><b>Execute</b><small>Frozen environment, declared budget, isolated workspaces, k trials per agent</small></div>
-          <div class="fw-flow-step reveal" data-gate="G3"><span class="fw-flow-k">Phase 3</span><b>Verify</b><small>Hidden checks, fault injection, load, tamper check, claim audit</small></div>
-          <div class="fw-flow-step reveal" data-gate="G4"><span class="fw-flow-k">Phase 4</span><b>Assure</b><small>Weighted scorecard, critical-failure gate, second review, evidence pack</small></div>
+          <div class="fw-flow-step reveal" data-gate="G1"><span class="fw-flow-k">01</span><b>Task Engineering</b><small>Complexity classification, requirements, turns and rubrics</small></div>
+          <div class="fw-flow-step reveal" data-gate="G2"><span class="fw-flow-k">02</span><b>Controlled Execution</b><small>Reproducible environments and isolated agent trials</small></div>
+          <div class="fw-flow-step reveal" data-gate="G3"><span class="fw-flow-k">03</span><b>Independent Verification</b><small>Hidden tests, runtime evidence and claim validation</small></div>
+          <div class="fw-flow-step reveal" data-gate="G4"><span class="fw-flow-k">04</span><b>Quality Assurance</b><small>Expert review, calibration and evidence-backed scoring</small></div>
         </div>
 
         <div class="split">
           <div class="criteria reveal">
-            <h3>Scored on evidence, never on claims</h3>
-            <div class="chips">
-              <span>Functional correctness &middot; 30%</span><span>Instruction following &middot; 20%</span><span>Code quality &middot; 15%</span><span>Testing &amp; verification &middot; 15%</span><span>Reliability &amp; edge cases &middot; 10%</span><span>Efficiency &middot; 5%</span><span>Communication &amp; claim accuracy &middot; 5%</span>
-            </div>
+            <h3>Reproducible evaluation evidence</h3>
+            <p class="section-sub" style="margin-top:0">Structured data &middot; Verified outcomes &middot; Expert judgement</p>
             <ul class="fw-rules">
               <li><b>Critical failures block acceptance</b>: false success claims, test tampering, data loss, broken baseline.</li>
-              <li><b>Unverified is not passed.</b> Unverified weight is reported separately.</li>
+              <li><b>Unverified is not passed.</b> Unverified weight is reported separately, never assumed.</li>
               <li><b>pass@k and pass^k</b> show whether an agent works once or works every time.</li>
+              <li><b>Production lenses</b>: correctness, latency, throughput and resilience, measured against a baseline.</li>
             </ul>
-            <a href="framework.html" class="link-more">Explore the full framework <span class="arrow">&rarr;</span></a>
+            <a href="framework.html" class="link-more">Explore the Evidence Framework <span class="arrow">&rarr;</span></a>
           </div>
 
-          <!-- Illustrative report card -->
           <div class="report reveal" aria-label="Illustrative evaluation report">
             <div class="report-head">
               <div>
@@ -247,131 +284,114 @@
             </div>
             <div class="finding">
               <span class="finding-tag">Critical</span>
-              False success claim. Agent A reported “all tests passing”, but the independent verifier showed messages lost on consumer restart, because the offset is committed before processing.
+              False success claim. Agent A reported “all tests passing”, but the independent verifier showed messages lost on consumer restart.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= EXPERTISE ================= -->
+    <!-- ================= PRODUCTION MINDSET ================= -->
     <section class="section" id="expertise">
       <div class="container">
         <div class="section-head">
-          <p class="kicker reveal">Technical expertise</p>
-          <h2 class="reveal">Deep where it's <span class="grad-text">hardest to fake.</span></h2>
-          <p class="section-sub reveal">Our evaluations are built with a production engineering mindset from electronic trading, where correctness, latency, throughput and resilience are design requirements. A solution has to do more than compile or pass a convenient test.</p>
+          <p class="kicker reveal">Our edge</p>
+          <h2 class="reveal">Production standards from <span class="grad-text">electronic trading.</span></h2>
+          <p class="section-sub reveal">In trading systems, correctness, latency, throughput and resilience are design requirements. They aren't afterthoughts. We bring the same standards to AI evaluation, so a solution has to do more than compile or pass a convenient test.</p>
         </div>
-
         <div class="home-lenses">
           <div class="exp spot reveal"><span class="flag">Correctness first</span><h4>Invariants hold</h4><p>Ordering, state transitions, concurrency and deterministic outcomes.</p></div>
           <div class="exp spot reveal"><span class="flag">Latency aware</span><h4>The tail, not the average</h4><p>p99 latency, allocation pressure and lock contention.</p></div>
           <div class="exp spot reveal"><span class="flag">Throughput mindset</span><h4>Sustained, not burst</h4><p>Bounded queues, backpressure and resource use under load.</p></div>
           <div class="exp spot reveal"><span class="flag">Operational resilience</span><h4>Failure is a test case</h4><p>Restarts, outages, replay and degraded conditions.</p></div>
         </div>
-
-        <div class="exp-grid">
-          <div class="exp flagship spot reveal"><span class="flag">Flagship</span><h4>Low latency &amp; performance</h4><p>Lock-free algorithms, memory management, JVM tuning, GC, profiling, throughput &amp; latency.</p></div>
-          <div class="exp flagship spot reveal"><span class="flag">Flagship</span><h4>Financial technology</h4><p>Electronic trading, FIX, market data, matching engines, risk.</p></div>
-          <div class="exp flagship spot reveal"><span class="flag">Flagship</span><h4>Distributed systems</h4><p>Kafka, Aeron, Disruptor, messaging, replication, high availability.</p></div>
-          <div class="exp spot reveal"><h4>Languages</h4><p>Java, Python, C++, C#, JavaScript, TypeScript, Go, Rust.</p></div>
-          <div class="exp spot reveal"><h4>Backend</h4><p>Spring Boot, REST APIs, microservices, event-driven architecture.</p></div>
-          <div class="exp spot reveal"><h4>Frontend</h4><p>React, Angular, Vue, HTML/CSS.</p></div>
-          <div class="exp spot reveal"><h4>Databases</h4><p>SQL, PostgreSQL, schema design, optimisation.</p></div>
-          <div class="exp spot reveal"><h4>Cloud &amp; DevOps</h4><p>AWS, Docker, Kubernetes, CI/CD.</p></div>
-          <div class="exp spot reveal"><h4>Testing &amp; security</h4><p>Unit to E2E, stress testing, secure coding, vulnerability review.</p></div>
-        </div>
       </div>
     </section>
 
-    <!-- ================= PORTFOLIO ================= -->
+    <!-- ================= CASE STUDY LIBRARY ================= -->
     <section class="section" id="case-studies">
       <div class="container">
         <div class="section-head">
-          <p class="kicker reveal">Evaluation experience</p>
+          <p class="kicker reveal">Engineering research library</p>
           <h2 class="reveal">Real codebases. <span class="grad-text">Real failure modes.</span></h2>
-          <p class="section-sub reveal">The kinds of systems we've evaluated agents on, from exchange infrastructure to well-known open-source projects.</p>
+          <p class="section-sub reveal">Original, publishable benchmarks drawn from the kinds of systems we evaluate agents on. They never disclose confidential customer tasks or proprietary evaluation material.</p>
         </div>
-        <a href="case-study-trading-engine.html" class="cs-feature reveal">
-          <div class="cs-feature-copy">
-            <span class="kicker">Featured case study &middot; series 01</span>
-            <h3>When trading engines slow down</h3>
-            <p>A 5-turn benchmark on a Java trading engine whose latency spikes during volatility. Agents have to reproduce the slowdown, prove the root cause from runtime evidence, ship a safe fix and show measurable gains, while a private oracle guards pricing correctness.</p>
-            <span class="link-more">Read the case study <span class="arrow">&rarr;</span></span>
-          </div>
-          <div class="cs-feature-stats">
-            <div><b>5</b><span>gated turns</span></div>
-            <div><b>R1&ndash;R10</b><span>frozen, binary rubric</span></div>
-            <div><b>&minus;40%</b><span>burst p99 target</span></div>
-            <div><b>0</b><span>lost or duplicate trades</span></div>
-          </div>
-        </a>
-        <div class="portfolio">
-          <div class="pf reveal"><span class="pf-k">Distributed</span><h4>Vehicle tracking platform</h4><p>Kafka decoupling, distributed processing, reliability &amp; monitoring</p></div>
-          <div class="pf reveal"><span class="pf-k">Fintech</span><h4>FX spot exchange</h4><p>Matching engine, FIX gateways, market data, risk management</p></div>
-          <div class="pf reveal"><span class="pf-k">JVM</span><h4>JVM time machine</h4><p>Java instrumentation, low-overhead monitoring, performance dashboards</p></div>
-          <div class="pf reveal"><span class="pf-k">Frontend</span><h4>Collaborative whiteboard</h4><p>Rich text editing, rendering, persistence, backward compatibility</p></div>
-          <div class="pf reveal"><span class="pf-k">IoT</span><h4>Home automation platform</h4><p>Device availability, backend services, dashboards, lifecycle</p></div>
-          <div class="pf reveal"><span class="pf-k">Data</span><h4>Database explorer</h4><p>Schema design, DDL generation, versioning &amp; rollback</p></div>
-          <div class="pf reveal"><span class="pf-k">DevOps</span><h4>CI/CD engineering</h4><p>Pipeline implementation, fault injection, recovery, data-loss prevention</p></div>
-          <div class="pf reveal"><span class="pf-k">Games</span><h4>Multiplayer games</h4><p>Application development, multiplayer, runtime verification</p></div>
+        <div class="case-grid">
+          <a href="case-study-trading-engine.html" class="case-card reveal">
+            <div class="case-art c-perf"><svg viewBox="0 0 300 150" aria-hidden="true"><polyline points="0,120 60,118 110,112 140,60 165,30 190,38 215,90 250,112 300,116" fill="none" stroke="#fb7185" stroke-width="3" /><polyline points="0,122 60,120 110,116 140,98 165,90 190,92 215,108 250,118 300,120" fill="none" stroke="#a5b4fc" stroke-width="3" /></svg><span class="case-num">01</span><span class="status-pill sp-live">Published</span></div>
+            <div class="case-body"><span class="case-k">Performance</span><h3>When trading engines slow down</h3><p>Concurrency, latency and throughput evaluation on a Java trading engine.</p><span class="link-more">Read the case study <span class="arrow">&rarr;</span></span></div>
+          </a>
+          <a href="case-studies.html#cs-02" class="case-card reveal">
+            <div class="case-art c-dist"><svg viewBox="0 0 300 150" aria-hidden="true"><g stroke="#67e8f9" stroke-width="2" fill="none"><line x1="40" y1="75" x2="150" y2="35" /><line x1="40" y1="75" x2="150" y2="75" /><line x1="40" y1="75" x2="150" y2="115" /><line x1="150" y1="35" x2="260" y2="75" /><line x1="150" y1="75" x2="260" y2="75" /><line x1="150" y1="115" x2="260" y2="75" /></g><g fill="#0b0e18" stroke="#a5b4fc" stroke-width="2"><circle cx="40" cy="75" r="9" /><circle cx="150" cy="35" r="9" /><circle cx="150" cy="75" r="9" /><circle cx="150" cy="115" r="9" /><circle cx="260" cy="75" r="9" /></g></svg><span class="case-num">02</span><span class="status-pill sp-prep">In preparation</span></div>
+            <div class="case-body"><span class="case-k">Distributed systems</span><h3>Decoupling a GPS tracking platform</h3><p>Kafka, message ordering, recovery and idempotency.</p><span class="soon">Coming soon</span></div>
+          </a>
+          <a href="case-studies.html#cs-03" class="case-card reveal">
+            <div class="case-art c-jvm"><svg viewBox="0 0 300 150" aria-hidden="true"><g fill="#fbbf24" opacity=".8"><rect x="40" y="90" width="16" height="30" rx="3" /><rect x="64" y="70" width="16" height="50" rx="3" /><rect x="88" y="100" width="16" height="20" rx="3" /><rect x="112" y="50" width="16" height="70" rx="3" /><rect x="136" y="80" width="16" height="40" rx="3" /><rect x="160" y="60" width="16" height="60" rx="3" /><rect x="184" y="95" width="16" height="25" rx="3" /><rect x="208" y="40" width="16" height="80" rx="3" /><rect x="232" y="85" width="16" height="35" rx="3" /></g></svg><span class="case-num">03</span><span class="status-pill sp-prep">In preparation</span></div>
+            <div class="case-body"><span class="case-k">JVM engineering</span><h3>Building a JVM time machine</h3><p>Instrumentation, monitoring and allocation overhead.</p><span class="soon">Coming soon</span></div>
+          </a>
         </div>
-      </div>
-    </section>
-
-    <!-- ================= DELIVERABLES ================= -->
-    <section class="section">
-      <div class="container split split-even">
-        <div>
-          <p class="kicker reveal">What you receive</p>
-          <h2 class="reveal">Deliverables built for <span class="grad-text">training pipelines.</span></h2>
-          <p class="section-sub reveal">Structured, reproducible and ready to drop into SFT, RLHF and regression suites.</p>
-        </div>
-        <ul class="deliv reveal">
-          <li><b>Engineering task datasets</b><span>Original, realistic software tasks</span></li>
-          <li><b>Golden solutions</b><span>Expert-verified reference implementations</span></li>
-          <li><b>Evaluation rubrics</b><span>Measurable, consistent criteria</span></li>
-          <li><b>Preference datasets</b><span>Ranked responses with technical reasoning</span></li>
-          <li><b>Automated verifiers</b><span>Independent tests &amp; validation scripts</span></li>
-          <li><b>Benchmark repositories</b><span>Reproducible engineering environments</span></li>
-          <li><b>Regression datasets</b><span>Tasks that catch capability regressions</span></li>
-          <li><b>Technical reports</b><span>Evidence-backed findings</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ================= WHO WE SERVE ================= -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head center">
-          <p class="kicker reveal">Who we work with</p>
-          <h2 class="reveal">Built for the teams <span class="grad-text">building the frontier.</span></h2>
-        </div>
-        <div class="audience">
-          <div class="aud spot reveal"><div class="aud-n">01</div><h3>AI laboratories</h3><p>Coding-agent evaluation, RL environments, preference data and benchmarks for frontier model teams.</p></div>
-          <div class="aud spot reveal"><div class="aud-n">02</div><h3>Evaluation &amp; data platforms</h3><p>A specialist supplier of senior engineering capacity for complex coding projects. We take on whole projects, not single tasks.</p></div>
-          <div class="aud spot reveal"><div class="aud-n">03</div><h3>UK enterprises</h3><p>Banks, fintech, insurers and software houses evaluating agents before adoption, setting standards and training teams.</p></div>
-        </div>
+        <a href="case-studies.html" class="link-more reveal">See the full case study library <span class="arrow">&rarr;</span></a>
       </div>
     </section>
 
     <!-- ================= EXPERT NETWORK ================= -->
-    <section class="section" id="experts">
+    <section class="section">
       <div class="container split split-even">
         <div>
           <p class="kicker reveal">Expert network</p>
-          <h2 class="reveal">Senior engineers.<br /><span class="grad-text">Rigorously screened.</span></h2>
-          <p class="section-sub reveal">Every contributor passes the same multi-step screening before touching customer work, and every deliverable goes through independent QA review.</p>
-          <div class="reveal" id="join"><a href="mailto:experts@codeevals.ai" class="btn btn-primary">Join our experts <span class="arrow">&rarr;</span></a></div>
+          <h2 class="reveal">The calibre of people <span class="grad-text">behind the work.</span></h2>
+          <p class="section-sub reveal">Our core strength is senior software, financial-services and infrastructure engineering. We're growing the network into AI and machine learning, mathematics and cybersecurity. Every expert passes the same screening before touching customer work.</p>
+          <div class="hero-actions reveal">
+            <a href="experts.html" class="btn btn-primary">Managed expert teams <span class="arrow">&rarr;</span></a>
+            <a href="expert-network.html#apply" class="btn btn-ghost">Become an expert</a>
+          </div>
         </div>
-        <ol class="steps reveal">
-          <li><span>1</span>Experience verification</li>
-          <li><span>2</span>Technical interview</li>
-          <li><span>3</span>Programming &amp; evaluation assessment</li>
-          <li><span>4</span>Paid trial tasks</li>
-          <li><span>5</span>Ongoing quality reviews</li>
-          <li><span>6</span>Confidentiality agreements</li>
+        <div class="profile reveal" aria-label="Example expert profile">
+          <div class="avatar" aria-hidden="true">&lt;/&gt;</div>
+          <div>
+            <h3>Senior Java &amp; Distributed Systems Engineer</h3>
+            <div class="profile-meta">20+ years &middot; United Kingdom</div>
+            <p>Investment banking, electronic trading, low-latency systems and AI coding agent evaluation.</p>
+            <div class="tags"><span>Java</span><span>Kafka</span><span>Aeron</span><span>FIX</span><span>Concurrency</span><span>AI Evaluation</span></div>
+            <p class="example-note">Example profile. Experts are anonymised. Identities are shared with customers under NDA.</p>
+          </div>
+          <div class="profile-badges"><span class="verified">&#10003; Experience verified</span><span class="verified">&#10003; Technical interview</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ACADEMY ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">CodeEvals Academy</p>
+          <h2 class="reveal">Adopt AI <span class="grad-text">without lowering the bar.</span></h2>
+          <p class="section-sub reveal">Practical training from engineers who evaluate AI-generated code for a living. Delivered on-site in London, at your premises across the UK, or remotely.</p>
+        </div>
+        <ol class="fw-road">
+          <li class="reveal"><span class="fw-rk">1–2 day workshop</span><b>AI-Assisted Software Engineering</b><small>Coding agents for development, debugging, testing and refactoring</small></li>
+          <li class="reveal"><span class="fw-rk">2-day technical workshop</span><b>AI Code Evaluation &amp; Verification</b><small>Rubrics, hidden defects and verifying AI output</small></li>
+          <li class="reveal"><span class="fw-rk">Specialist programme</span><b>AI for Financial Services</b><small>Safe adoption in banking, trading and fintech</small></li>
+          <li class="reveal"><span class="fw-rk">Half-day executive session</span><b>AI for Technology Leaders</b><small>Strategy, productivity, governance and risk</small></li>
         </ol>
+        <a href="academy.html" class="link-more reveal">Explore the Academy <span class="arrow">&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- ================= TRUST ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker reveal">Security &amp; quality</p>
+          <h2 class="reveal">Built for <span class="grad-text">supplier onboarding.</span></h2>
+        </div>
+        <div class="trust reveal">
+          <div><b>Confidentiality</b><span>NDAs and need-to-know access for every expert</span></div>
+          <div><b>Private benchmarks</b><span>Held-out tasks and contamination controls</span></div>
+          <div><b>Independent QA</b><span>Second-reviewer checks and calibration</span></div>
+          <div><b>UK based</b><span>Clear contracts, UK GDPR, one accountable lead</span></div>
+        </div>
+        <a href="security.html" class="link-more reveal">Security &amp; quality details <span class="arrow">&rarr;</span></a>
       </div>
     </section>
 
@@ -381,14 +401,15 @@
         <div class="about spot reveal">
           <div class="about-copy">
             <p class="kicker">About us</p>
-            <h2>Founded by an engineer,<br /><span class="grad-text">not a marketplace.</span></h2>
-            <p>CodeEvals was founded by a software engineer with more than 20 years in investment banking, electronic trading and cryptocurrency exchanges. That means low-latency Java, multithreading, Kafka, Aeron and the Disruptor, in systems where a race condition costs real money.</p>
-            <p>That background, plus hands-on experience evaluating Claude Code, Codex and Antigravity on multi-turn engineering work, shapes everything we do. Our view of a coding agent comes from the engineer who'll have to maintain its code.</p>
+            <h2>Built by engineers,<br /><span class="grad-text">not a marketplace.</span></h2>
+            <p>CodeEvals is led by software engineers with more than 20 years in investment banking, electronic trading and cryptocurrency exchanges: low-latency Java, multithreading, Kafka, Aeron and the Disruptor, in systems where a race condition costs real money.</p>
+            <p>That background, plus hands-on evaluation of Claude Code, Codex and Antigravity on multi-turn engineering work, shapes everything we do.</p>
+            <a href="about.html" class="link-more">More about CodeEvals <span class="arrow">&rarr;</span></a>
           </div>
           <dl class="about-facts">
-            <div><dt>Founded on</dt><dd>20+ years of engineering</dd></div>
-            <div><dt>Education</dt><dd>BSc Computer Science, Hacettepe University</dd></div>
-            <div><dt>Company</dt><dd>Seyhan Ltd, est. 2011</dd></div>
+            <div><dt>Experience</dt><dd>20+ years of production engineering</dd></div>
+            <div><dt>Background</dt><dd>Investment banking, electronic trading, crypto exchanges</dd></div>
+            <div><dt>Divisions</dt><dd>Research &middot; Experts &middot; Academy</dd></div>
             <div><dt>Based in</dt><dd>United Kingdom, serving clients worldwide</dd></div>
           </dl>
         </div>
@@ -400,35 +421,43 @@
       <div class="container">
         <div class="cta-card reveal">
           <div class="cta-glow" aria-hidden="true"></div>
-          <h2>Let's make your coding agent<br /><span class="grad-text">measurably better.</span></h2>
-          <p>Start with a scoped, paid pilot: a set of original tasks, independent verifiers and a full evaluation report.</p>
+          <h2>British engineering expertise for the<br /><span class="grad-text">next generation of AI.</span></h2>
+          <p>Tell us what you're building. We'll come back within two working days with how we can help.</p>
           <div class="hero-actions center">
-            <a href="mailto:partnerships@codeevals.ai?subject=CodeEvals%20pilot" class="btn btn-primary">Discuss a pilot <span class="arrow">&rarr;</span></a>
-            <a href="mailto:contact@codeevals.ai" class="btn btn-ghost">contact@codeevals.ai</a>
-          </div>
-          <div class="mails">
-            <a href="mailto:partnerships@codeevals.ai"><span>Partnerships</span>partnerships@codeevals.ai</a>
-            <a href="mailto:experts@codeevals.ai"><span>Join as an expert</span>experts@codeevals.ai</a>
-            <a href="mailto:training@codeevals.ai"><span>Enterprise training</span>training@codeevals.ai</a>
+            <a href="contact.html" class="btn btn-primary">Partner with us <span class="arrow">&rarr;</span></a>
+            <a href="contact.html?type=proposal" class="btn btn-ghost">Request a proposal</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- LAYOUT:FOOTER:START -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <a href="#top" class="logo"><span>Code<b>Evals</b></span></a>
-        <p class="foot-tag">Human expertise. Better AI.</p>
+    <div class="container">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a href="index.html" class="logo"><span>Code<b>Evals</b></span></a>
+          <p class="foot-tag">Human expertise. Better AI.</p>
+          <p class="foot-msg">Real engineers. Real engineering challenges. Verifiable AI performance.</p>
+          <a href="contact.html" class="btn btn-primary btn-sm">Partner with us <span class="arrow">&rarr;</span></a>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><h5>Solutions</h5><a href="research.html#coding">AI Coding Evaluation</a><a href="research.html#data">AI Training Data</a><a href="research.html#benchmarks">Benchmark Development</a><a href="experts.html">Expert Workforce</a><a href="research.html#assurance">Enterprise AI Assurance</a></div>
+          <div><h5>Expert Network</h5><a href="expert-network.html#domains">Technical domains</a><a href="expert-network.html#profiles">Expert profiles</a><a href="expert-network.html#screening">Screening process</a><a href="expert-network.html#apply">Become an expert</a></div>
+          <div><h5>Academy</h5><a href="academy.html">Corporate training</a><a href="academy.html#workshops">Technical workshops</a><a href="academy.html#financial-services">Financial services AI</a></div>
+          <div><h5>Research</h5><a href="framework.html">Evidence Framework</a><a href="case-studies.html">Case studies</a><a href="case-study-trading-engine.html">Trading engine benchmark</a></div>
+          <div><h5>Company</h5><a href="about.html">About us</a><a href="about.html#leadership">Leadership</a><a href="security.html">Security &amp; Quality</a><a href="contact.html">Contact</a></div>
+        </nav>
       </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="#services">Services</a><a href="framework.html">Framework</a><a href="case-study-trading-engine.html">Case study</a><a href="#expertise">Expertise</a><a href="#experts">Experts</a><a href="#about">About</a><a href="#contact">Contact</a>
-      </nav>
-      <p class="legal">CodeEvals is a trading name of Seyhan Ltd, established 2011. United Kingdom. &copy; <span id="year">2026</span></p>
+      <div class="legal">
+        <p>&copy; <span id="year">2026</span> CodeEvals. United Kingdom.</p>
+        <!-- TODO before launch: add registered company details here (company number, registered office) -->
+        <p class="legal-links"><a href="privacy.html">Privacy notice</a><a href="security.html">Security &amp; Quality</a><a href="contact.html">Contact</a></p>
+      </div>
     </div>
   </footer>
+  <!-- LAYOUT:FOOTER:END -->
 
   <script src="assets/js/main.js" defer></script>
 </body>

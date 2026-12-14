@@ -11,14 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/boot.js"></script>
 </head>
-<body class="page-framework">
+<body class="page-framework" data-nav="research">
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-orb orb-1" aria-hidden="true"></div>
   <div class="bg-orb orb-2" aria-hidden="true"></div>
   <div class="bg-noise" aria-hidden="true"></div>
 
   <!-- ================= NAV ================= -->
+  <!-- LAYOUT:HEADER:START -->
   <header class="nav" id="top">
     <div class="container nav-inner">
       <a href="index.html" class="logo" aria-label="CodeEvals home">
@@ -35,27 +37,71 @@
         </svg>
         <span>Code<b>Evals</b></span>
       </a>
+
       <nav class="nav-links" aria-label="Main">
-        <a href="index.html#services">Services</a>
-        <a href="framework.html" class="active" aria-current="page">Framework</a>
-        <a href="index.html#case-studies">Case studies</a>
-        <a href="index.html#expertise">Expertise</a>
-        <a href="index.html#experts">Experts</a>
-        <a href="index.html#about">About</a>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Solutions</button>
+          <div class="nav-menu">
+            <a href="research.html#coding"><b>AI Coding Evaluation</b><span>Agents measured on real engineering work</span></a>
+            <a href="research.html#data"><b>AI Training Data</b><span>Expert tasks, golden solutions, preferences</span></a>
+            <a href="research.html#benchmarks"><b>Benchmark Development</b><span>Private, reproducible environments</span></a>
+            <a href="experts.html"><b>Expert Workforce</b><span>Managed teams and subcontracting</span></a>
+            <a href="research.html#assurance"><b>Enterprise AI Assurance</b><span>Verify AI-generated code before you ship it</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Expert Network</button>
+          <div class="nav-menu">
+            <a href="experts.html"><b>Managed expert teams</b><span>Engineering capacity for AI training</span></a>
+            <a href="expert-network.html#domains"><b>Technical domains</b><span>Where our experts work</span></a>
+            <a href="expert-network.html#profiles"><b>Expert profiles</b><span>The calibre of people we provide</span></a>
+            <a href="expert-network.html#screening"><b>Screening process</b><span>How every expert is vetted</span></a>
+            <a href="expert-network.html#apply"><b>Become an expert</b><span>Apply to join the network</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Academy</button>
+          <div class="nav-menu">
+            <a href="academy.html"><b>Corporate training</b><span>Programmes for engineering teams</span></a>
+            <a href="academy.html#workshops"><b>Technical workshops</b><span>Hands-on, 1 to 2 days</span></a>
+            <a href="academy.html#financial-services"><b>Financial services AI</b><span>Safe adoption in critical systems</span></a>
+          </div>
+        </div>
+        <div class="nav-item is-active">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Research</button>
+          <div class="nav-menu">
+            <a href="framework.html"><b>Evidence Framework</b><span>Our evaluation methodology (CEF)</span></a>
+            <a href="case-studies.html"><b>Case studies</b><span>Engineering benchmark library</span></a>
+            <a href="case-studies.html#whitepapers"><b>Whitepapers</b><span>Coming soon</span></a>
+            <a href="case-studies.html#results"><b>Benchmark results</b><span>Published after real runs</span></a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-trigger" aria-expanded="false" aria-haspopup="true">Company</button>
+          <div class="nav-menu">
+            <a href="about.html"><b>About us</b><span>Who we are and why</span></a>
+            <a href="about.html#leadership"><b>Leadership</b><span>The engineers behind CodeEvals</span></a>
+            <a href="security.html"><b>Security &amp; Quality</b><span>How we protect your work</span></a>
+            <a href="expert-network.html#apply"><b>Careers</b><span>Join the expert network</span></a>
+            <a href="contact.html"><b>Contact</b><span>Proposals and partnerships</span></a>
+          </div>
+        </div>
       </nav>
+
       <div class="nav-cta">
-        <a href="index.html#join" class="btn btn-ghost btn-sm">Join our experts</a>
-        <a href="#contact" class="btn btn-primary btn-sm">Partner with us</a>
+        <a href="expert-network.html#apply" class="btn btn-ghost btn-sm">Become an expert</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Partner with us</a>
       </div>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
+  <!-- LAYOUT:HEADER:END -->
 
   <main>
     <!-- ================= HERO ================= -->
     <section class="fw-hero">
       <div class="container">
-        <div class="eyebrow reveal"><span class="pulse"></span> Framework v2.0 &middot; proposed methodology</div>
+        <div class="eyebrow reveal"><span class="pulse"></span> CEF v2.0 &middot; Expert-led AI evaluation methodology &middot; proposed</div>
         <h1 class="reveal">The CodeEvals<br /><span class="grad-text">Evidence Framework.</span></h1>
         <p class="lead reveal">Real-world engineering challenges. Controlled execution. Evidence over assertions. This is how we design expert coding tasks, run agents side by side, and produce evaluation results you can reproduce and audit.</p>
         <div class="hero-actions reveal">
@@ -65,21 +111,21 @@
 
         <!-- Phase flow -->
         <div class="fw-flow reveal" aria-label="Framework lifecycle overview">
-          <div class="fw-flow-step"><span class="fw-flow-k">Phase 1</span><b>Design</b><small>Author · classify · turns · rubric</small></div>
+          <div class="fw-flow-step"><span class="fw-flow-k">01</span><b>Task Engineering</b><small>Complexity classification, requirements, turns and rubrics</small></div>
           <div class="fw-gate" title="G1 Spec freeze"><span>G1</span></div>
-          <div class="fw-flow-step"><span class="fw-flow-k">Phase 2</span><b>Execute</b><small>Freeze env · k trials per agent</small></div>
+          <div class="fw-flow-step"><span class="fw-flow-k">02</span><b>Controlled Execution</b><small>Reproducible environments and isolated agent trials</small></div>
           <div class="fw-gate" title="G2 Environment validated"><span>G2</span></div>
-          <div class="fw-flow-step"><span class="fw-flow-k">Phase 3</span><b>Verify</b><small>Independent checks · claim audit</small></div>
+          <div class="fw-flow-step"><span class="fw-flow-k">03</span><b>Independent Verification</b><small>Hidden tests, runtime evidence and claim validation</small></div>
           <div class="fw-gate" title="G3 Evidence complete"><span>G3</span></div>
-          <div class="fw-flow-step"><span class="fw-flow-k">Phase 4</span><b>Assure</b><small>Score · second review · evidence pack</small></div>
+          <div class="fw-flow-step"><span class="fw-flow-k">04</span><b>Quality Assurance</b><small>Expert review, calibration and evidence-backed scoring</small></div>
           <div class="fw-gate fw-gate-end" title="G4 Release"><span>G4</span></div>
         </div>
 
         <div class="stats reveal">
-          <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label">phases, 10 stages</div></div>
-          <div class="stat"><div class="stat-num" data-count="4">0</div><div class="stat-label">hard quality gates</div></div>
-          <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">complexity levels</div></div>
-          <div class="stat"><div class="stat-num" data-count="3" data-suffix="+">0</div><div class="stat-label">trials per agent by default</div></div>
+          <div class="stat"><div class="stat-num" data-count="4">4</div><div class="stat-label">phases, 10 stages</div></div>
+          <div class="stat"><div class="stat-num" data-count="4">4</div><div class="stat-label">hard quality gates</div></div>
+          <div class="stat"><div class="stat-num" data-count="5">5</div><div class="stat-label">complexity levels</div></div>
+          <div class="stat"><div class="stat-num" data-count="3" data-suffix="+">3+</div><div class="stat-label">trials per agent by default</div></div>
         </div>
       </div>
     </section>
@@ -113,10 +159,10 @@
         </div>
 
         <div class="fw-tabs reveal" role="tablist" aria-label="Framework phases">
-          <button role="tab" aria-selected="true" aria-controls="ph-design" id="tab-design" class="fw-tab active"><span>1</span> Design</button>
-          <button role="tab" aria-selected="false" aria-controls="ph-execute" id="tab-execute" class="fw-tab"><span>2</span> Execute</button>
-          <button role="tab" aria-selected="false" aria-controls="ph-verify" id="tab-verify" class="fw-tab"><span>3</span> Verify</button>
-          <button role="tab" aria-selected="false" aria-controls="ph-assure" id="tab-assure" class="fw-tab"><span>4</span> Assure</button>
+          <button role="tab" aria-selected="true" aria-controls="ph-design" id="tab-design" class="fw-tab active"><span>1</span> Task Engineering</button>
+          <button role="tab" aria-selected="false" aria-controls="ph-execute" id="tab-execute" class="fw-tab"><span>2</span> Controlled Execution</button>
+          <button role="tab" aria-selected="false" aria-controls="ph-verify" id="tab-verify" class="fw-tab"><span>3</span> Independent Verification</button>
+          <button role="tab" aria-selected="false" aria-controls="ph-assure" id="tab-assure" class="fw-tab"><span>4</span> Quality Assurance</button>
         </div>
 
         <div class="fw-panels reveal">
@@ -490,18 +536,32 @@
   </main>
 
   <!-- ================= FOOTER ================= -->
+  <!-- LAYOUT:FOOTER:START -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <a href="index.html" class="logo"><span>Code<b>Evals</b></span></a>
-        <p class="foot-tag">Human expertise. Better AI.</p>
+    <div class="container">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a href="index.html" class="logo"><span>Code<b>Evals</b></span></a>
+          <p class="foot-tag">Human expertise. Better AI.</p>
+          <p class="foot-msg">Real engineers. Real engineering challenges. Verifiable AI performance.</p>
+          <a href="contact.html" class="btn btn-primary btn-sm">Partner with us <span class="arrow">&rarr;</span></a>
+        </div>
+        <nav class="foot-cols" aria-label="Footer">
+          <div><h5>Solutions</h5><a href="research.html#coding">AI Coding Evaluation</a><a href="research.html#data">AI Training Data</a><a href="research.html#benchmarks">Benchmark Development</a><a href="experts.html">Expert Workforce</a><a href="research.html#assurance">Enterprise AI Assurance</a></div>
+          <div><h5>Expert Network</h5><a href="expert-network.html#domains">Technical domains</a><a href="expert-network.html#profiles">Expert profiles</a><a href="expert-network.html#screening">Screening process</a><a href="expert-network.html#apply">Become an expert</a></div>
+          <div><h5>Academy</h5><a href="academy.html">Corporate training</a><a href="academy.html#workshops">Technical workshops</a><a href="academy.html#financial-services">Financial services AI</a></div>
+          <div><h5>Research</h5><a href="framework.html">Evidence Framework</a><a href="case-studies.html">Case studies</a><a href="case-study-trading-engine.html">Trading engine benchmark</a></div>
+          <div><h5>Company</h5><a href="about.html">About us</a><a href="about.html#leadership">Leadership</a><a href="security.html">Security &amp; Quality</a><a href="contact.html">Contact</a></div>
+        </nav>
       </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="index.html#services">Services</a><a href="framework.html">Framework</a><a href="case-study-trading-engine.html">Case study</a><a href="index.html#expertise">Expertise</a><a href="index.html#experts">Experts</a><a href="index.html#about">About</a><a href="#contact">Contact</a>
-      </nav>
-      <p class="legal">CodeEvals is a trading name of Seyhan Ltd, established 2011. United Kingdom. &copy; <span id="year">2026</span></p>
+      <div class="legal">
+        <p>&copy; <span id="year">2026</span> CodeEvals. United Kingdom.</p>
+        <!-- TODO before launch: add registered company details here (company number, registered office) -->
+        <p class="legal-links"><a href="privacy.html">Privacy notice</a><a href="security.html">Security &amp; Quality</a><a href="contact.html">Contact</a></p>
+      </div>
     </div>
   </footer>
+  <!-- LAYOUT:FOOTER:END -->
 
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/framework.js" defer></script>

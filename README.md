@@ -1,27 +1,58 @@
 # CodeEvals website (v1)
 
-Marketing site for **CodeEvals**, a trading name of Seyhan Ltd. *Human expertise. Better AI.*
+Marketing site for **CodeEvals**. *Human expertise. Better AI.*
 
 Version 1 is a static, single-page site in plain HTML, CSS and JavaScript. It has no build step and no dependencies, so it's quick to change while the design and copy are still being refined.
 
 ## Structure
 
 ```
-index.html            home page
-framework.html        CodeEvals Evidence Framework v2.0 page
-case-study-trading-engine.html  Case study 01: trading engine latency benchmark (public version, no ground truth)
-assets/css/styles.css dark theme, layout, animations
-assets/js/main.js     scroll reveals, counters, dual agent simulation, card spotlight, mobile menu
-assets/js/framework.js phase tabs + complexity calculator (also drives the case study turn tabs)
-assets/js/case-study.js per-criterion score bars on the case study page
-docs/CodeEvals_Framework_v2.md  full written methodology (source of truth for framework.html)
-assets/img/favicon.svg logo mark
-amplify.yml           AWS Amplify hosting config (serves the folder as-is)
-Dockerfile            nginx container image (see Run with Docker)
-docker-compose.yml    local run with compose
-nginx/                nginx server config + security headers
-404.html              not-found page
+index.html                       home: three divisions, CEF, case studies, experts, academy
+research.html                    CodeEvals Research: evaluation, training data, benchmarks, assurance
+experts.html                     CodeEvals Experts: managed teams / subcontracting for AI labs
+expert-network.html              domains, example profile, screening, expert application form
+academy.html                     CodeEvals Academy: corporate training programmes
+framework.html                   CodeEvals Evidence Framework (CEF) v2.0
+case-studies.html                case study library (01 published, 02-06 in preparation)
+case-study-trading-engine.html   Case study 01 (public version, no ground truth)
+security.html                    Security & Quality for supplier onboarding
+about.html                       company and engineering leadership
+contact.html                     enquiry form
+privacy.html                     privacy notice (DRAFT)
+404.html                         not-found page (own simple layout)
+
+partials/header.html, footer.html  shared nav and footer, the source of truth
+tools/sync_layout.py               stamps the partials into every page
+assets/css/styles.css              all styles
+assets/js/boot.js                  marks JS as available (loaded in <head>)
+assets/js/main.js                  nav, reveals, counters, agent simulation
+assets/js/framework.js             tabs + complexity calculator
+assets/js/case-study.js            case study score bars
+assets/js/forms.js                 enquiry and application forms
+docs/CodeEvals_Framework_v2.md     full written methodology
 ```
+
+## Editing the nav or footer
+
+Edit `partials/header.html` or `partials/footer.html`, then run:
+
+```bash
+python tools/sync_layout.py
+```
+
+Each page sets its active nav section with `<body data-nav="solutions|experts|academy|research|company">`.
+
+## Forms
+
+`contact.html` and `expert-network.html` use `assets/js/forms.js`. Until a backend exists, submitting opens the visitor's email app with the details filled in (to `contact@` / `experts@`). To send submissions to a backend (for example an AWS Lambda function URL or a form service), set `data-endpoint="https://..."` on the `<form>`, and add that domain to `connect-src` in `nginx/security-headers.conf`. Both forms include a hidden honeypot field to catch spam bots.
+
+## Before launch: placeholders to fill
+
+Search the HTML for `TODO`:
+- company number and registered office (footer partial, `security.html`, `privacy.html`)
+- confirm every row of the Security & Quality table reflects controls actually in place
+- review the draft privacy notice with an adviser
+- set up the email inboxes used by the forms and links
 
 ## Run locally
 
@@ -54,14 +85,9 @@ docker run --rm -p 8080:8080 codeevals-web
 3. Amplify picks up `amplify.yml`, which has no build step and serves the repo root.
 4. Add the custom domain `codeevals.ai` (Route 53) under **Domain management**. Amplify issues the HTTPS certificate.
 
-## Sections
-
-Hero (with an animated evaluation terminal) · tech marquee · manifesto · Services · Methodology (7-stage pipeline, 13 criteria and an illustrative report) · Technical expertise · Evaluation experience · Deliverables · Who we work with · Expert network · About · Contact / CTA · Footer.
-
 ## Notes
 
-- The sample report and terminal run are **illustrative**, as labelled on the page.
-- The email addresses (`contact@`, `partnerships@`, `experts@`, `training@codeevals.ai`) are placeholders until the domain mail is live.
-- Planned for later versions: separate pages (Services, Case Studies, Join Our Experts, and so on), working enquiry forms, and a possible move to Next.js.
-
+- The sample reports, agent runs and case study scores are **illustrative**, and labelled that way on the pages. Replace them with measured results once real benchmarks have run.
+- The Evidence Framework is described as a **proposed** methodology everywhere. Keep it that way until pilots validate it.
+- The email addresses (`contact@`, `partnerships@`, `experts@`, `training@codeevals.ai`) need live inboxes before launch.
 - **Benchmark secrecy:** the case study page deliberately omits the root cause, reference fix and hidden tests. Keep reviewer-only material out of this public repo.
