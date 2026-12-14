@@ -12,7 +12,7 @@ FROM nginxinc/nginx-unprivileged:stable-alpine
 
 LABEL org.opencontainers.image.title="codeevals-web" \
       org.opencontainers.image.description="CodeEvals marketing website (static HTML/CSS/JS)" \
-      org.opencontainers.image.vendor="Seyhan Ltd"
+      org.opencontainers.image.vendor="CodeEvals"
 
 # Server config: security headers, caching, gzip, health check
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
