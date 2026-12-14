@@ -5,22 +5,58 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Sticky nav state + mobile menu ---------- */
+  /* ---------- Sticky nav, dropdowns + mobile menu ---------- */
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector(".nav-toggle");
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-  document.querySelectorAll(".nav-links a").forEach((a) =>
-    a.addEventListener("click", () => {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    })
-  );
+  if (nav) {
+    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const items = [...nav.querySelectorAll(".nav-item")];
+    const closeAll = (except) => items.forEach((it) => {
+      if (it === except) return;
+      it.classList.remove("open");
+      const t = it.querySelector(".nav-trigger");
+      if (t) t.setAttribute("aria-expanded", "false");
+    });
+    items.forEach((it) => {
+      const trigger = it.querySelector(".nav-trigger");
+      if (!trigger) return;
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !it.classList.contains("open");
+        closeAll(it);
+        it.classList.toggle("open", open);
+        trigger.setAttribute("aria-expanded", String(open));
+      });
+    });
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) closeAll(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAll();
+        nav.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+        document.body.classList.toggle("menu-open", open);
+        if (!open) closeAll();
+      });
+    }
+    nav.querySelectorAll(".nav-menu a").forEach((a) =>
+      a.addEventListener("click", () => {
+        nav.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        closeAll();
+        if (toggle) toggle.setAttribute("aria-expanded", "false");
+      })
+    );
+  }
 
   /* ---------- Reveal on scroll ---------- */
   const revealTargets = document.querySelectorAll(".reveal, .pipeline, .report");
